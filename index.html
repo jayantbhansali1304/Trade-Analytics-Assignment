@@ -12,9 +12,9 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 :root{
-  --ink:#121C36;--ink2:#475569;--ink3:#64748B;
-  --paper:#F5F1E8;--white:#FCFBF7;--line:rgba(197,155,39,0.28);--tint:#EFECE6;
-  --red:#6B1D2F;--indigo:#1B2A4A;--indigo-d:#121C36;--saffron:#D4AF37;--leaf:#14532D;--wood:#C27E35;
+  --ink:#F8FAFC;--ink2:#CBD5E1;--ink3:#94A3B8;
+  --paper:#0B1120;--white:#111827;--line:rgba(255,255,255,0.12);--tint:#1E293B;
+  --red:#F87171;--indigo:#60A5FA;--indigo-d:#090D16;--saffron:#FBBF24;--leaf:#34D399;--wood:#D97706;
   --display:"Playfair Display",Georgia,serif;
   --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",monospace;
@@ -53,8 +53,8 @@ button{font:inherit;cursor:pointer}
 .hero p.lead{font-size:18px;color:var(--ink2);margin-top:18px;max-width:56ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
 .btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:9px 18px;border-radius:999px;font-weight:600;font-size:14.5px;transition:all .2s}
-.btn:hover{background:var(--ink);color:#FBF8F1}
-.btn.solid{background:var(--red);border-color:var(--red);color:#FBF8F1}.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn:hover{background:#F8FAFC;color:#0B1120}
+.btn.solid{background:#FBBF24;border-color:#FBBF24;color:#0B1120}.btn.solid:hover{background:#F59E0B;border-color:#F59E0B;color:#0B1120}
 .hero .presets{display:flex;gap:6px;align-items:center;margin-left:6px;color:var(--ink2);font-size:14px}
 .chip{border:1.5px solid var(--line);background:var(--white);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink);transition:all .15s}
 .chip:hover{border-color:var(--saffron)}
@@ -63,7 +63,7 @@ button{font:inherit;cursor:pointer}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:28px;gap:18px}.toy{max-width:110px;justify-self:start;order:-1}}
 
 /* layout */
-.shell{max-width:1360px;margin:0 auto;padding:0 28px 120px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:52px}
+.shell{max-width:1360px;margin:0 auto;padding:0 28px 100px;display:block}
 main{min-width:0}
 
 section.step{display:none;padding:36px 0 36px;border-top:1px solid var(--line)}
@@ -76,7 +76,7 @@ section.step.active{display:block;animation:fadeIn .25s ease}
 .lead{font-size:18px;color:var(--ink2);max-width:62ch}
 
 /* summary */
-aside.summary{position:sticky;top:92px;align-self:start;background:linear-gradient(160deg,#121C36 0%,#1B2A4A 100%);color:#FBF8F1;border:1.5px solid var(--saffron);border-radius:20px;padding:22px;margin-top:8px;box-shadow:0 16px 36px -10px rgba(18,28,54,0.35)}
+aside.summary{float:right;width:340px;margin:8px 0 24px 32px;background:linear-gradient(160deg,#121C36 0%,#1B2A4A 100%);color:#FBF8F1;border:1.5px solid var(--saffron);border-radius:20px;padding:22px;margin-top:8px;box-shadow:0 16px 36px -10px rgba(18,28,54,0.35)}
 .summary h2{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px;color:var(--saffron)}
 .sum-market{font:700 28px var(--display);margin-bottom:2px;color:#FBF8F1}
 .sum-sub{font-size:13.5px;color:#CBD5E1;margin-bottom:16px;min-height:20px}
@@ -99,7 +99,7 @@ dl.sum-list dd.neg{color:#FCA5A5}
 @media (max-width:1180px){
   .shell{grid-template-columns:1fr;gap:0}
   aside.summary{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;border-radius:20px 20px 0 0;z-index:40;padding:12px 18px 14px;max-height:82vh;overflow:auto}
-  aside.summary .sum-head>div:first-child,aside.summary dl.sum-list,aside.summary .rod,aside.summary .sum-notes{display:none}
+  aside.summary .sum-head>div:first-child,aside.summary dl.sum-list,aside.summary .rod,aside.summary .sum-notes{margin-top:14px;display:grid;gap:6px}
   aside.summary.open .sum-head>div:first-child{display:block}
   aside.summary.open dl.sum-list{display:grid}
   aside.summary.open .rod,aside.summary.open .sum-notes{display:block}
@@ -120,7 +120,7 @@ dl.sum-list dd.neg{color:#FCA5A5}
 .ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .ctl label{font-weight:600;font-size:14.5px}
 .ctl .num{display:flex;align-items:center;gap:4px;font-weight:600;color:var(--ink2)}
-.ctl .num input{width:82px;text-align:right;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;font:600 14.5px var(--mono);background:#fff;color:var(--ink)}
+.ctl .num input{width:82px;text-align:right;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;font:600 14.5px var(--mono);background:#1E293B;color:#F8FAFC}
 .ctl .eff{font:700 13px var(--mono);color:var(--red);min-width:48px;text-align:right}
 .ctl .hint{font-size:12.5px;color:var(--ink3);margin:0}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;margin:0;--p:50%}
@@ -128,7 +128,7 @@ input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid var(--red);box-shadow:0 1px 4px rgba(18,28,54,.3)}
 .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin:4px 0 8px}
 .seg button{border:0;background:transparent;padding:6px 14px;font-weight:600;font-size:13.5px;color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#FBF8F1}
+.seg button[aria-pressed=true]{background:#FBBF24;color:#0B1120}
 
 /* tables */
 table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--white);border-radius:10px;overflow:hidden}
@@ -228,7 +228,7 @@ footer ul{margin:0 0 14px;padding-left:20px}
       <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#14532D"/><stop offset=".35" stop-color="#2E7D4F"/><stop offset="1" stop-color="#14532D"/></linearGradient>
       <linearGradient id="gW" x1="0" x2="1"><stop offset="0" stop-color="#8A6439"/><stop offset=".4" stop-color="#D1A778"/><stop offset="1" stop-color="#8A6439"/></linearGradient>
     </defs>
-    <ellipse cx="130" cy="338" rx="108" ry="14" fill="#121C36" opacity=".12"/>
+    <ellipse cx="130" cy="338" rx="108" ry="14" fill="#F8FAFC" opacity=".12"/>
     <rect x="22" y="304" width="216" height="30" rx="15" fill="url(#gW)"/>
     <rect x="122" y="34" width="16" height="276" rx="6" fill="url(#gW)"/>
     <g class="ring"><rect x="40" y="250" width="180" height="56" rx="26" fill="url(#gR)"/></g>
@@ -240,158 +240,6 @@ footer ul{margin:0 0 14px;padding-left:20px}
 </div>
 
 <div class="shell">
-<main id="main">
-
-<section class="step" id="s1">
-  <div class="stepno"><i style="background:var(--red)"></i>Step 1 of 6: Product and code</div>
-  <h2>What we are exporting</h2>
-  <p class="lead">Hand-made wooden educational toys: puzzles, stacking and construction sets, turned animals and simple instruments, made by artisans in a craft cluster.</p>
-  <div class="tscroll"><table>
-    <thead><tr><th>Code</th><th>What it covers</th><th>Used for</th></tr></thead>
-    <tbody>
-      <tr><td><b>950300</b></td><td>Wheeled toys, dolls, other toys, scale models and puzzles (HS 6-digit)</td><td>All market evidence (Trade Map)</td></tr>
-      <tr class="hl"><td><b>950300000</b></td><td>Japan's single national tariff line under HS 950300 (covers all wooden educational toys)</td><td>Primary target: Japan tariff &amp; 15-NTM check (MacMap)</td></tr>
-      <tr><td><b>95030020</b></td><td>Non-electronic toys (India 8-digit ITC-HS export code)</td><td>India export growth check (TradeStat: $97.80M, +24.21% YoY)</td></tr>
-      <tr><td>9503006110</td><td>Wooden puzzles, hand-made (EU/Poland TARIC code)</td><td>Wave 2 / Plan B compliance check (MacMap)</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small">Trade Map reports at 6 digits (HS 950300), so every global market comparison covers all of 950300. Japan uses a single national tariff line (<code>950300000</code>) under 950300, whereas India tracks non-electronic toys under <code>95030020</code> ($97.80M, +24.21% YoY in FY25) and the EU/Poland uses <code>9503006110</code> for hand-made wooden puzzles.</p>
-<div class="step-nav"><span></span><button class="btn solid" type="button" onclick="goStep('s2')">Next: Step 2 (Edge) &rarr;</button></div>
-</section>
-
-<section class="step" id="s2">
-  <div class="stepno"><i style="background:var(--indigo)"></i>Step 2 of 6: Edge</div>
-  <h2>Does India have an edge?</h2>
-  <p class="lead" id="edge-lead"></p>
-  <div class="stats" id="stat-row"></div>
-  <h3>Revealed comparative advantage</h3>
-  <div id="rca-chart"></div>
-  <details><summary>Show the inputs</summary><div class="tscroll" id="rca-inputs"></div></details>
-  <h3>Price: where India sits</h3>
-  <p class="small" id="uv-lead"></p>
-  <div id="uv-chart"></div>
-  <h3>Closest rivals</h3>
-  <div id="sim-chart"></div>
-<div class="step-nav"><button class="btn" type="button" onclick="goStep('s1')">&larr; Previous: Product</button><button class="btn solid" type="button" onclick="goStep('s3')">Next: Step 3 (Market) &rarr;</button></div>
-</section>
-
-<section class="step" id="s3">
-  <div class="stepno"><i style="background:var(--saffron)"></i>Step 3 of 6: Market choice</div>
-  <h2>Which market first?</h2>
-  <p class="lead">The five largest importers left after screening, scored on size, growth, price and India's existing foothold. <b>Why not USA?</b> USA ($14.7B) reports in Units ($1.93/u vs $/ton), shrank -7% (5Y), and already takes 50.2% ($100.5M) of India's toy exports—so it is kept as an incumbent hedge rather than a diversification target.</p>
-  <div id="marketMap" style="height:340px;border-radius:14px;border:1.5px solid var(--line);margin:14px 0;"></div>
-  <p class="small">Burgundy = Chosen #1 Market (updates live) &bull; Dashed Gold Line = Sea Route (Nhava Sheva &rarr; Tokyo, 22&ndash;28d) &bull; Navy = Shortlist &bull; Slate = USA Hedge &bull; Gold = India Origin.</p>
-  <details><summary>How the shortlist was built</summary><div class="tscroll"><table class="compact" id="uni-table"></table></div></details>
-  <div class="tscroll"><table id="mk-table"></table></div>
-
-  <div class="tool">
-    <h4>Scorecard weights</h4>
-    <div class="ctls" data-mount="wts"></div>
-    <div>
-      <span class="small">Presets </span>
-      <button class="chip" data-w="foot" type="button">Foothold-first (base)</button>
-      <button class="chip" data-w="bal" type="button">Balanced</button>
-      <button class="chip" data-w="grow" type="button">Growth-led</button>
-      <button class="chip" data-w="price" type="button">Price-led</button>
-      <button class="chip" data-w="size" type="button">Size-led</button>
-    </div>
-    <div style="margin-top:10px"><span class="small">India's share counts as </span>
-      <span class="seg" role="group"><button data-dir="foot" type="button">Foothold (higher is better)</button><button data-dir="head" type="button">Headroom (lower is better)</button></span></div>
-  </div>
-
-  <div id="score-viz"></div>
-  <div class="callout" id="choice"></div>
-  <h3>How robust is the ranking?</h3>
-  <div id="robust"></div>
-  <h3>Why Japan first: China+1 opportunity (#18, +20.4% CAGR)</h3>
-  <div class="tscroll"><table class="compact" id="sup-table"></table></div>
-  <p class="small" id="mirror-note"></p>
-<div class="step-nav"><button class="btn" type="button" onclick="goStep('s2')">&larr; Previous: Edge</button><button class="btn solid" type="button" onclick="goStep('s4')">Next: Step 4 (Volume) &rarr;</button></div>
-</section>
-
-<section class="step" id="s4">
-  <div class="stepno"><i style="background:var(--leaf)"></i>Step 4 of 6: How much</div>
-  <h2>How much can we sell in year one?</h2>
-  <div class="tool"><h4>Volume</h4><div class="ctls" data-mount="vol"></div></div>
-  <div class="tool"><h4>Workshop capacity</h4><div class="ctls" data-mount="cap"></div></div>
-  <div class="tool"><h4>Buyers needed</h4><div class="ctls" data-mount="fun"></div></div>
-  <div id="vol-out"></div>
-  <h3>Top-down check</h3>
-  <div id="topdown"></div>
-  <h3>Price</h3>
-  <div class="tool"><div class="ctls" data-mount="price"></div></div>
-  <div id="price-out"></div>
-<div class="step-nav"><button class="btn" type="button" onclick="goStep('s3')">&larr; Previous: Market</button><button class="btn solid" type="button" onclick="goStep('s5')">Next: Step 5 (Money &amp; Risk) &rarr;</button></div>
-</section>
-
-<section class="step" id="s5">
-  <div class="stepno"><i style="background:var(--red)"></i>Step 5 of 6: Money and risk</div>
-  <h2>What does it earn, and what breaks it?</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start;">
-    <div>
-      <div class="tool" style="margin-top:0"><h4>Costs</h4><div class="ctls" data-mount="cost"></div></div>
-      <div id="money-out"></div>
-    </div>
-    <div class="tool" style="position:sticky;top:92px;margin-top:0;">
-      <h4>Break-even chart (Live)</h4>
-      <div id="pv-chart"></div>
-    </div>
-  </div>
-  <h3>Stress tests</h3>
-  <div class="tool"><h4>Combined worst case</h4><div class="ctls" data-mount="stress"></div></div>
-  <div class="tscroll" id="scen-table"></div>
-<div class="step-nav"><button class="btn" type="button" onclick="goStep('s4')">&larr; Previous: Volume</button><button class="btn solid" type="button" onclick="goStep('s6')">Next: Step 6 (Access &amp; Plan) &rarr;</button></div>
-</section>
-
-<section class="step" id="s6">
-  <div class="stepno"><i style="background:var(--indigo)"></i>Step 6 of 6: Access and plan</div>
-  <h2>Is the door open?</h2>
-  <p class="lead">Yes on duty, and the real work is compliance. The rules are the same for India and its two main rivals.</p>
-  <div class="tscroll"><table>
-    <thead><tr><th>Corridor (MacMap)</th><th>MFN duty</th><th>Preferential</th><th>Trade remedies</th><th class="n">Measures</th></tr></thead>
-    <tbody>
-      <tr class="hl"><td><b>India to Japan</b><br><small>950300000 (single national line)</small></td><td>0%</td><td>Not needed</td><td>None shown*</td><td class="n">15</td></tr>
-      <tr><td>China to Japan<br><small>950300000</small></td><td>0%</td><td>Not needed</td><td>No remedies</td><td class="n">15</td></tr>
-      <tr><td>Viet Nam to Japan<br><small>950300000</small></td><td>0%</td><td>Not needed</td><td>No remedies</td><td class="n">15</td></tr>
-      <tr><td>India to Poland (Wave 2 / Plan B)<br><small>9503006110, wooden puzzles</small></td><td>0%</td><td>Not needed</td><td>None shown*</td><td class="n">49</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small">Trade remedies detail is a paid MacMap view for India, so "None shown*" reflects its headline answer; China and Viet Nam screenshots explicitly confirm "Japan does not apply any trade remedy on the selected product."</p>
-
-  <h3>The 15 measures in Japan (MacMap)</h3>
-  <div id="ntm-viz"></div>
-  <p>The three requirement groups that matter most for a small wooden-toy exporter:</p>
-  <div class="tscroll"><table>
-    <tbody>
-      <tr><td><b>Technical rules (TBT, Ch. B &mdash; 8 measures)</b></td><td>Japan Food Sanitation Act &amp; ST Mark: lead/phthalate chemical limits (B210, B220), mechanical/small-parts safety (B700, B820), and Japanese-language age/safety labelling (B310).</td></tr>
-      <tr><td><b>Sanitary &amp; Traceability (SPS, Ch. A &mdash; 4 measures)</b></td><td>Wood-packaging / ISPM-15 compliance, traceability (A850), and phytosanitary labelling/testing (A310, A820).</td></tr>
-      <tr><td><b>Licensing &amp; Monitoring (Ch. C=1, Ch. E=2)</b></td><td>Import-monitoring surveillance (C400) and non-automatic import licensing procedures (E100).</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Rules and route</h3>
-  <p><b>Compliance:</b> Japan's Food Sanitation Act (for toys aimed at children under 6) and the voluntary-but-retail-standard <b>ST Mark</b> (Japan Toy Association) apply today. <b>Logistics:</b> Sea freight from <b>Channapatna &rarr; Nhava Sheva &rarr; Tokyo/Yokohama</b> takes 22&ndash;28 days (~$1.50/unit consolidated). Air freight from <b>Bengaluru (BLR) &rarr; Tokyo Narita (NRT)</b> takes 3&ndash;5 days (~$2.75/unit) and is reserved for samples or urgent restocks. Terms are FOB Nhava Sheva; ship Q4 stock by 15 July 2027 to preserve a 2-week buffer.</p>
-
-  <h3>Year-one plan</h3>
-  <div id="timeline"></div>
-  <h3>Plan B</h3>
-  <div class="callout" id="planb"></div>
-
-  <h3>Risks</h3>
-  <div class="tscroll"><table>
-    <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>What we do</th></tr></thead>
-    <tbody>
-      <tr><td>Too few buyers convert (A5&ndash;A6)</td><td><span class="tag bad">High</span></td><td><span class="tag bad">High</span></td><td>Take 30% deposits, lock 50% of POs (7,600 u) by 31 May 2027, and produce against confirmed orders.</td></tr>
-      <tr><td>ST Mark / Food Sanitation test failure</td><td><span class="tag warn">Medium</span></td><td><span class="tag bad">High</span></td><td>Use certified non-toxic lacquers/paints and pre-test samples at an accredited lab in Jan 2027.</td></tr>
-      <tr><td>Rupee strengthens 10%</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Quote FOB in USD and lock 60-day forward FX cover.</td></tr>
-      <tr><td>Ocean transit / port delay</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Ship by 15 July 2027 with a 2-week schedule buffer before Q4 peak.</td></tr>
-      <tr><td>Buyer 60-day credit terms</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Use ECGC export credit insurance alongside a 30% advance deposit.</td></tr>
-    </tbody>
-  </table></div>
-<div class="step-nav"><button class="btn" type="button" onclick="goStep('s5')">&larr; Previous: Money &amp; Risk</button><span></span></div>
-</section>
-</main>
-
 <aside class="summary" id="sum" aria-label="Plan summary">
   <div class="sum-head">
     <div>
@@ -414,6 +262,186 @@ footer ul{margin:0 0 14px;padding-left:20px}
   </div>
   <div class="sum-notes" id="sum-notes"></div>
 </aside>
+<main id="main">
+
+<section class="step" id="s1">
+  <div class="stepno"><i style="background:var(--red)"></i>Step 1 of 6: Product and code</div>
+  <h2>What we are exporting</h2>
+  <p class="lead">Hand-made wooden educational toys: puzzles, stacking and construction sets, turned animals and simple instruments, made by artisans in a craft cluster.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Code</th><th>What it covers</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><b>950300</b></td><td>Wheeled toys, dolls, other toys, scale models and puzzles (HS 6-digit)</td><td>All market evidence (Trade Map)</td></tr>
+      <tr class="hl"><td><b>950300000</b></td><td>Japan's single national tariff line under HS 950300 (covers all wooden educational toys)</td><td>Primary target: Japan tariff &amp; 15-NTM check (MacMap)</td></tr>
+      <tr><td><b>95030020</b></td><td>Non-electronic toys (India 8-digit ITC-HS export code)</td><td>India export growth check (TradeStat: $97.80M, +24.21% YoY)</td></tr>
+      <tr><td>9503006110</td><td>Wooden puzzles, hand-made (EU/Poland TARIC code)</td><td>Wave 2 / Plan B compliance check (MacMap)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Trade Map reports at 6 digits (HS 950300), so every global market comparison covers all of 950300. Japan uses a single national tariff line (<code>950300000</code>) under 950300, whereas India tracks non-electronic toys under <code>95030020</code> ($97.80M, +24.21% YoY in FY25) and the EU/Poland uses <code>9503006110</code> for hand-made wooden puzzles.</p>
+<div style="margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--tint);border-left:4px solid var(--saffron);display:flex;gap:14px;align-items:flex-start;"><div style="flex-shrink:0;display:grid;place-items:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 6v5M14 18c0-4 20-4 20 0l-8 16h-4L14 18z" fill="#D97706"/><path d="M15 21h18l-2 4H17l-2-4z" fill="#B91C1C"/><path d="M22 34l2 8 2-8h-4z" fill="#64748B"/></svg></div><div><div style="font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--saffron);margin-bottom:3px;">Fun Fact &bull; Channapatna &lsquo;Toy Town&rsquo; (GI-Tagged 2006)</div><div style="font-size:14px;color:var(--ink2);line-height:1.45;">Known as <i>Gombegala Ooru</i> in Karnataka, Channapatna toys are lathe-turned from sustainable ivory-wood (<i>Wrightia tinctoria</i>) and polished with natural vegetable dyes and beeswax.</div></div></div>
+<div class="step-nav"><span></span><button class="btn solid" type="button" onclick="goStep('s2')">Next: Step 2 (Edge) &rarr;</button></div>
+</section>
+
+<section class="step" id="s2">
+  <div class="stepno"><i style="background:var(--indigo)"></i>Step 2 of 6: Edge</div>
+  <h2>Does India have an edge?</h2>
+  <p class="lead" id="edge-lead"></p>
+  <div class="stats" id="stat-row"></div>
+  <h3>Revealed comparative advantage</h3>
+  <div id="rca-chart" style="margin-top:24px;"></div>
+  <details><summary>Show the inputs</summary><div class="tscroll" id="rca-inputs"></div></details>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;align-items:start;margin-top:16px;">
+    <div>
+      <h3 style="margin-top:0">Price: where India sits</h3>
+      <p class="small" id="uv-lead"></p>
+      <div id="uv-chart"></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Closest rivals</h3>
+      <div id="sim-chart"></div>
+    </div>
+  </div>
+<div style="margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--tint);border-left:4px solid var(--saffron);display:flex;gap:14px;align-items:flex-start;"><div style="flex-shrink:0;display:grid;place-items:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="8" y="26" width="14" height="14" rx="2" fill="#1E3A8A"/><rect x="24" y="26" width="14" height="14" rx="2" fill="#047857"/><rect x="16" y="10" width="14" height="14" rx="2" fill="#D97706"/></svg></div><div><div style="font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--saffron);margin-bottom:3px;">Fun Fact &bull; 240+ Years of Royal Patronage</div><div style="font-size:14px;color:var(--ink2);line-height:1.45;">In the 1780s, Tipu Sultan invited Persian master-turners to Mysore to train local artisans in lac-ware woodturning&mdash;creating a craft lineage that still powers India&rsquo;s wooden toy clusters today.</div></div></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s1')">&larr; Previous: Product</button><button class="btn solid" type="button" onclick="goStep('s3')">Next: Step 3 (Market) &rarr;</button></div>
+</section>
+
+<section class="step" id="s3">
+  <div class="stepno"><i style="background:var(--saffron)"></i>Step 3 of 6: Market choice</div>
+  <h2>Which market first?</h2>
+  <p class="lead">The five largest importers left after screening, scored on size, growth, price and India's existing foothold. <b>Why not USA?</b> USA ($14.7B) reports in Units ($1.93/u vs $/ton), shrank -7% (5Y), and already takes 50.2% ($100.5M) of India's toy exports—so it is kept as an incumbent hedge rather than a diversification target.</p>
+  <div id="marketMap" style="height:250px;border-radius:14px;border:1.5px solid var(--line);margin:14px 0;"></div>
+  <p class="small">Burgundy = Chosen #1 Market (updates live) &bull; Dashed Gold Line = Sea Route (Nhava Sheva &rarr; Tokyo, 22&ndash;28d) &bull; Navy = Shortlist &bull; Slate = USA Hedge &bull; Gold = India Origin.</p>
+  <details><summary>How the shortlist was built</summary><div class="tscroll"><table class="compact" id="uni-table"></table></div></details>
+  <div class="tscroll"><table id="mk-table"></table></div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:28px;align-items:start;margin-top:16px;">
+  <div>
+  <div class="tool" style="margin-top:0">
+    <h4>Scorecard weights</h4>
+    <div class="ctls" data-mount="wts"></div>
+    <div>
+      <span class="small">Presets </span>
+      <button class="chip" data-w="foot" type="button">Foothold-first (base)</button>
+      <button class="chip" data-w="bal" type="button">Balanced</button>
+      <button class="chip" data-w="grow" type="button">Growth-led</button>
+      <button class="chip" data-w="price" type="button">Price-led</button>
+      <button class="chip" data-w="size" type="button">Size-led</button>
+    </div>
+    <div style="margin-top:10px"><span class="small">India's share counts as </span>
+      <span class="seg" role="group"><button data-dir="foot" type="button">Foothold (higher is better)</button><button data-dir="head" type="button">Headroom (lower is better)</button></span></div>
+  </div>
+
+  <div id="score-viz"></div>
+  <div class="callout" id="choice"></div>
+  </div>
+  <div>
+  <h3 style="margin-top:0">How robust is the ranking?</h3>
+  <div id="robust"></div>
+  <h3>Why Japan first: China+1 opportunity (#18, +20.4% CAGR)</h3>
+  <div class="tscroll"><table class="compact" id="sup-table"></table></div>
+  <p class="small" id="mirror-note"></p>
+  </div>
+  </div>
+<div style="margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--tint);border-left:4px solid var(--saffron);display:flex;gap:14px;align-items:flex-start;"><div style="flex-shrink:0;display:grid;place-items:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="12" y="18" width="20" height="14" rx="5" fill="#B91C1C"/><rect x="14" y="30" width="4" height="10" rx="1" fill="#B91C1C"/><rect x="26" y="30" width="4" height="10" rx="1" fill="#B91C1C"/><path d="M32 22c5 0 6 4 6 8h-3c0-2-1-4-3-4v-4z" fill="#D97706"/><circle cx="28" cy="23" r="1.5" fill="#fff"/></svg></div><div><div style="font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--saffron);margin-bottom:3px;">Fun Fact &bull; Etikoppaka&rsquo;s Non-Toxic Lacquer</div><div style="font-size:14px;color:var(--ink2);line-height:1.45;">Artisans in Etikoppaka (Andhra Pradesh) coat softwood toys in natural <i>lakka</i> (lac resin) blended with turmeric, indigo, and kumkum&mdash;making them naturally safe for infants.</div></div></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s2')">&larr; Previous: Edge</button><button class="btn solid" type="button" onclick="goStep('s4')">Next: Step 4 (Volume) &rarr;</button></div>
+</section>
+
+<section class="step" id="s4">
+  <div class="stepno"><i style="background:var(--leaf)"></i>Step 4 of 6: How much</div>
+  <h2>How much can we sell in year one?</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:28px;align-items:start;margin-top:16px;">
+  <div>
+  <div class="tool" style="margin-top:0"><h4>Volume</h4><div class="ctls" data-mount="vol"></div></div>
+  <div class="tool"><h4>Workshop capacity</h4><div class="ctls" data-mount="cap"></div></div>
+  <div class="tool"><h4>Buyers needed</h4><div class="ctls" data-mount="fun"></div></div>
+  </div>
+  <div>
+  <div id="vol-out"></div>
+  <h3>Top-down check</h3>
+  <div id="topdown"></div>
+  <h3>Price</h3>
+  <div class="tool"><div class="ctls" data-mount="price"></div></div>
+  <div id="price-out"></div>
+  </div>
+  </div>
+<div style="margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--tint);border-left:4px solid var(--saffron);display:flex;gap:14px;align-items:flex-start;"><div style="flex-shrink:0;display:grid;place-items:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M10 10h12v6a3 3 0 1 1 0 6v6H10V10z" fill="#047857"/><path d="M22 10h14v18H22v-6a3 3 0 1 0 0-6v-6z" fill="#D97706"/></svg></div><div><div style="font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--saffron);margin-bottom:3px;">Fun Fact &bull; Kondapalli&rsquo;s Featherweight Joinery</div><div style="font-size:14px;color:var(--ink2);line-height:1.45;">Kondapalli toys are carved from lightweight <i>Tella Poniki</i> wood and assembled using natural tamarind-seed paste, allowing intricate puzzles and figurines without metal fasteners.</div></div></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s3')">&larr; Previous: Market</button><button class="btn solid" type="button" onclick="goStep('s5')">Next: Step 5 (Money &amp; Risk) &rarr;</button></div>
+</section>
+
+<section class="step" id="s5">
+  <div class="stepno"><i style="background:var(--red)"></i>Step 5 of 6: Money and risk</div>
+  <h2>What does it earn, and what breaks it?</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start;">
+    <div>
+      <div class="tool" style="margin-top:0"><h4>Costs</h4><div class="ctls" data-mount="cost"></div></div>
+      <div id="money-out"></div>
+    </div>
+    <div class="tool" style="position:sticky;top:92px;margin-top:0;">
+      <h4>Break-even chart (Live)</h4>
+      <div id="pv-chart"></div>
+    </div>
+  </div>
+  <h3>Stress tests</h3>
+  <div class="tool"><h4>Combined worst case</h4><div class="ctls" data-mount="stress"></div></div>
+  <div class="tscroll" id="scen-table"></div>
+<div style="margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--tint);border-left:4px solid var(--saffron);display:flex;gap:14px;align-items:flex-start;"><div style="flex-shrink:0;display:grid;place-items:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="8" y="14" width="6" height="22" rx="2" fill="#B91C1C"/><rect x="16" y="16" width="6" height="18" rx="2" fill="#D97706"/><rect x="24" y="18" width="6" height="14" rx="2" fill="#047857"/><rect x="32" y="20" width="6" height="10" rx="2" fill="#1E3A8A"/></svg></div><div><div style="font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--saffron);margin-bottom:3px;">Fun Fact &bull; Agile Low-Tooling Economics</div><div style="font-size:14px;color:var(--ink2);line-height:1.45;">Unlike injection-molded plastic toys that require expensive steel molds, lathe-turned wooden toys let a 12-artisan workshop launch new SKUs with minimal fixed capital.</div></div></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s4')">&larr; Previous: Volume</button><button class="btn solid" type="button" onclick="goStep('s6')">Next: Step 6 (Access &amp; Plan) &rarr;</button></div>
+</section>
+
+<section class="step" id="s6">
+  <div class="stepno"><i style="background:var(--indigo)"></i>Step 6 of 6: Access and plan</div>
+  <h2>Is the door open?</h2>
+  <p class="lead">Yes on duty, and the real work is compliance. The rules are the same for India and its two main rivals.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Corridor (MacMap)</th><th>MFN duty</th><th>Preferential</th><th>Trade remedies</th><th class="n">Measures</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><b>India to Japan</b><br><small>950300000 (single national line)</small></td><td>0%</td><td>Not needed</td><td>None shown*</td><td class="n">15</td></tr>
+      <tr><td>China to Japan<br><small>950300000</small></td><td>0%</td><td>Not needed</td><td>No remedies</td><td class="n">15</td></tr>
+      <tr><td>Viet Nam to Japan<br><small>950300000</small></td><td>0%</td><td>Not needed</td><td>No remedies</td><td class="n">15</td></tr>
+      <tr><td>India to Poland (Wave 2 / Plan B)<br><small>9503006110, wooden puzzles</small></td><td>0%</td><td>Not needed</td><td>None shown*</td><td class="n">49</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Trade remedies detail is a paid MacMap view for India, so "None shown*" reflects its headline answer; China and Viet Nam screenshots explicitly confirm "Japan does not apply any trade remedy on the selected product."</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;align-items:start;margin-top:16px;">
+    <div>
+      <h3 style="margin-top:0">The 15 measures in Japan (MacMap)</h3>
+      <div id="ntm-viz"></div>
+      <div class="tscroll"><table>
+        <tbody>
+          <tr><td><b>TBT (Ch. B &mdash; 8)</b></td><td>Food Sanitation Act &amp; ST Mark: lead/phthalate limits (B210, B220), safety/testing (B700, B820), Japanese labelling (B310).</td></tr>
+          <tr><td><b>SPS (Ch. A &mdash; 4)</b></td><td>ISPM-15 wood-packaging, traceability (A850), and phytosanitary labelling/testing (A310, A820).</td></tr>
+          <tr><td><b>Ch. C=1, E=2</b></td><td>Import-monitoring surveillance (C400) and non-automatic licensing (E100).</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Rules and route</h3>
+      <p class="small"><b>Compliance:</b> Japan's Food Sanitation Act &amp; <b>ST Mark</b> apply today. <b>Sea:</b> Nhava Sheva &rarr; Tokyo (22&ndash;28d, ~$1.50/u); ship by 15 Jul 2027. <b>Air:</b> BLR &rarr; NRT (3&ndash;5d, ~$2.75/u) for samples.</p>
+      <h3>Year-one plan</h3>
+      <div id="timeline"></div>
+      <h3>Plan B</h3>
+      <div class="callout" id="planb"></div>
+    </div>
+  </div>
+
+  <h3>Risks</h3>
+  <div class="tscroll"><table>
+    <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>What we do</th></tr></thead>
+    <tbody>
+      <tr><td>Too few buyers convert (A5&ndash;A6)</td><td><span class="tag bad">High</span></td><td><span class="tag bad">High</span></td><td>Take 30% deposits, lock 50% of POs (7,600 u) by 31 May 2027, and produce against confirmed orders.</td></tr>
+      <tr><td>ST Mark / Food Sanitation test failure</td><td><span class="tag warn">Medium</span></td><td><span class="tag bad">High</span></td><td>Use certified non-toxic lacquers/paints and pre-test samples at an accredited lab in Jan 2027.</td></tr>
+      <tr><td>Rupee strengthens 10%</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Quote FOB in USD and lock 60-day forward FX cover.</td></tr>
+      <tr><td>Ocean transit / port delay</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Ship by 15 July 2027 with a 2-week schedule buffer before Q4 peak.</td></tr>
+      <tr><td>Buyer 60-day credit terms</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Use ECGC export credit insurance alongside a 30% advance deposit.</td></tr>
+    </tbody>
+  </table></div>
+<div style="margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--tint);border-left:4px solid var(--saffron);display:flex;gap:14px;align-items:flex-start;"><div style="flex-shrink:0;display:grid;place-items:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M8 28h32c-2 7-8 11-16 11S10 35 8 28z" fill="#D97706"/><rect x="16" y="16" width="6" height="12" rx="1" fill="#1E3A8A"/><rect x="24" y="12" width="6" height="16" rx="1" fill="#047857"/></svg></div><div><div style="font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--saffron);margin-bottom:3px;">Fun Fact &bull; Natural Fit for Japan&rsquo;s ST Mark</div><div style="font-size:14px;color:var(--ink2);line-height:1.45;">Vegetable-dye and beeswax finishes avoid phthalates and heavy-metal pigments, giving Indian wooden toys a natural head start under Japan&rsquo;s Food Sanitation Act.</div></div></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s5')">&larr; Previous: Money &amp; Risk</button><span></span></div>
+</section>
+</main>
+
+
 </div>
 
 <footer>
@@ -451,7 +479,7 @@ const nm=n=>({'United States of America':'United States'}[n]||n);
 const COORDS={"Japan":[35.68,139.69],"Poland":[52.23,21.01],"Germany":[51.16,10.45],"United Kingdom":[51.51,-0.13],"France":[48.86,2.35]};
 let mMap=null, mapMarkers={};
 try{
-  mMap=L.map('marketMap').setView([28,60],2);
+  mMap=L.map('marketMap',{zoomControl:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false}).setView([28,60],2);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri'}).addTo(mMap);
   L.circleMarker([12.65,77.21],{radius:8,color:'#D4AF37',fillColor:'#D4AF37',fillOpacity:0.95}).addTo(mMap).bindPopup('<b>India (Origin)</b><br>Channapatna / Bengaluru Cluster');
   L.circleMarker([39.83,-98.58],{radius:7,color:'#64748B',fillColor:'#64748B',fillOpacity:0.75}).addTo(mMap).bindPopup('<b>USA (Incumbent Hedge)</b><br>$100.5M (50.2% of India exports)');
@@ -536,7 +564,7 @@ function render(){
   $('choice').innerHTML=`<p><b>Scorecard leader: ${leadName}</b> (${lead.t.toFixed(1)}), ahead of ${run.name} (${run.t.toFixed(1)}).</p>`;
   const mc=monte(S.dir),sw=swapPoint(),wn=Math.round(norm(S.w).s*100);
   let swTxt=sw.mode==='above'?`Poland overtakes Japan once India's share carries ~<b>${sw.sw.toFixed(0)}%</b> weight (currently ${wn}%).`:`Japan leads under these weights.`;
-  $('robust').innerHTML=`<div class="tscroll"><table class="compact"><thead><tr><th>Market</th><th class="n">Ranks #1</th><th class="n">Top-2</th></tr></thead><tbody>${mc.map(r=>`<tr${r.name==='Japan'?' class="hl"':''}><td>${r.name}</td><td class="n">${r.first.toFixed(0)}%</td><td class="n">${r.top2.toFixed(0)}%</td></tr>`).join('')}</tbody></table></div><p>${swTxt}</p>`;
+  $('robust').innerHTML=`<div class="tscroll"><table class="compact"><thead><tr><th>Market</th><th class="n">Ranks #1</th><th class="n">Top-2</th></tr></thead><tbody>${mc.map(r=>`<tr${r.name==='Japan'?' class="hl"':''}><td>${r.name}</td><td class="n">${r.first>0&&r.first<1?r.first.toFixed(2):r.first.toFixed(0)}%</td><td class="n">${r.top2>0&&r.top2<1?r.top2.toFixed(2):r.top2.toFixed(0)}%</td></tr>`).join('')}</tbody></table></div><p>${swTxt}</p>`;
   const util=b.plan/b.cap*100,demand=S.fo*S.fs+S.ro*S.rs,dd=demand-b.plan;
   $('vol-out').innerHTML=`<div class="kpis"><div><b>${n0(b.plan)}</b><span>planned</span></div><div><b>${n0(b.cap)}</b><span>capacity</span></div><div><b>${util.toFixed(0)}%</b><span>utilization</span></div><div><b>${n0(b.vol)}</b><span>units sold</span></div></div><div class="callout ${dd>=0?'':'warn'}"><p><b>${n0(demand)} units of orders</b> (${S.fo} first &times; ${n0(S.fs)} + ${S.ro} reorders &times; ${n0(S.rs)}).</p></div>`;
   const impK=lm.imp,flowK=lm.share/100*lm.imp;
@@ -561,12 +589,12 @@ function render(){
 function pvChart(b){
   const W=640,H=280,L=58,R=18,T=18,B=36,pw=W-L-R,ph=H-T-B,xmax=Math.max(b.cap,b.vol,isFinite(b.be)?b.be*1.15:0)*1.02||1,f=x=>b.fixed+b.vc*x,r=x=>b.price*x,ymax=Math.max(r(xmax),f(xmax))*1.05||1,X=x=>L+x/xmax*pw,Y=y=>T+ph-y/ymax*ph;
   const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v/4)));const m=v/4/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;},ys=nice(ymax),xs=nice(xmax);
-  let g='';for(let y=0;y<=ymax;y+=ys)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#DCE0E7"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="12" fill="#475569">${y>=1000?'$'+(y/1000)+'k':'$'+y}</text>`;
-  for(let x=0;x<=xmax;x+=xs)g+=`<text x="${X(x)}" y="${H-14}" text-anchor="middle" font-size="12" fill="#475569">${x>=1000?(x/1000)+'k':x}</text>`;
+  let g='';for(let y=0;y<=ymax;y+=ys)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,0.1)"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="12" fill="#94A3B8">${y>=1000?'$'+(y/1000)+'k':'$'+y}</text>`;
+  for(let x=0;x<=xmax;x+=xs)g+=`<text x="${X(x)}" y="${H-14}" text-anchor="middle" font-size="12" fill="#94A3B8">${x>=1000?(x/1000)+'k':x}</text>`;
   const bx=isFinite(b.be)&&b.be<xmax?b.be:null;
   if(bx!=null){g+=`<polygon points="${X(0)},${Y(r(0))} ${X(bx)},${Y(r(bx))} ${X(0)},${Y(f(0))}" fill="#6B1D2F" opacity=".10"/><polygon points="${X(bx)},${Y(r(bx))} ${X(xmax)},${Y(r(xmax))} ${X(xmax)},${Y(f(xmax))}" fill="#14532D" opacity=".13"/>`;}
-  g+=`<line x1="${X(0)}" y1="${Y(f(0))}" x2="${X(xmax)}" y2="${Y(f(xmax))}" stroke="#6B1D2F" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(r(xmax))}" stroke="#121C36" stroke-width="2.5"/>`;
-  if(bx!=null)g+=`<circle cx="${X(bx)}" cy="${Y(r(bx))}" r="6" fill="#fff" stroke="#121C36" stroke-width="2.5"/><text x="${X(bx)-8}" y="${Y(r(bx))-10}" text-anchor="end" font-size="12" font-weight="700" fill="#121C36">BE ${n0(b.be)}</text>`;
+  g+=`<line x1="${X(0)}" y1="${Y(f(0))}" x2="${X(xmax)}" y2="${Y(f(xmax))}" stroke="#F87171" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(r(xmax))}" stroke="#60A5FA" stroke-width="2.5"/>`;
+  if(bx!=null)g+=`<circle cx="${X(bx)}" cy="${Y(r(bx))}" r="6" fill="#fff" stroke="#60A5FA" stroke-width="2.5"/><text x="${X(bx)-8}" y="${Y(r(bx))-10}" text-anchor="end" font-size="12" font-weight="700" fill="#F8FAFC">BE ${n0(b.be)}</text>`;
   return`<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;
 }
 
@@ -591,6 +619,10 @@ mount();renderEdge();renderMarkets();renderStatic();render();
 
 window.goStep=function(id){
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('active',s.id===id));
+  const showSum=(id==='s3'||id==='s4'||id==='s5');
+  $('sum').style.display=showSum?'':'none';
+  document.querySelector('.shell').style.gridTemplateColumns=showSum?'':'1fr';
+  
   document.querySelectorAll('.top a').forEach(a=>{
     if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
   });
