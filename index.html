@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand-made wooden toys to Japan | Export business model</title>
+<meta name="description" content="Interactive export plan for hand-made wooden educational toys (HS 950300). Change the scorecard weights, volume, price and costs and the plan recalculates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --ink:#121C36;--ink2:#475569;--ink3:#64748B;
+  --paper:#F5F1E8;--white:#FCFBF7;--line:rgba(197,155,39,0.28);--tint:#EFECE6;
+  --red:#6B1D2F;--indigo:#1B2A4A;--indigo-d:#121C36;--saffron:#D4AF37;--leaf:#14532D;--wood:#C27E35;
+  --display:"Playfair Display",Georgia,serif;
+  --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;margin:0;line-height:1.12;color:var(--ink)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+h3{font-size:21px;margin:32px 0 10px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--red)}
+small,.small{font-size:13.5px;color:var(--ink2)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+
+/* top bar with bead rod */
+.top{position:sticky;top:0;z-index:30;background:rgba(18,28,54,.95);backdrop-filter:blur(10px);border-bottom:2px solid var(--saffron)}
+.top nav{max-width:1360px;margin:0 auto;padding:10px 28px 8px;display:flex;justify-content:space-between;position:relative}
+.top nav::before{content:"";position:absolute;left:60px;right:60px;top:25px;height:3px;background:var(--saffron);opacity:.45;border-radius:3px}
+.top a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#CBD5E1;font-size:13px;font-weight:600;min-width:84px}
+.bead{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px var(--mono);transition:transform .25s,box-shadow .25s;border:1.5px solid rgba(251,248,241,0.4)}
+.top a:nth-child(1) .bead{background-color:var(--red)}
+.top a:nth-child(2) .bead{background-color:#26338A}
+.top a:nth-child(3) .bead{background-color:#C27E35}
+.top a:nth-child(4) .bead{background-color:var(--leaf)}
+.top a:nth-child(5) .bead{background-color:var(--red)}
+.top a:nth-child(6) .bead{background-color:#26338A}
+.top a[aria-current=true]{color:#FBF8F1}
+.top a[aria-current=true] .bead{transform:scale(1.25);box-shadow:0 0 0 3px var(--saffron)}
+@media (max-width:760px){.top a span.t{display:none}.top nav{padding:8px 16px}.top nav::before{left:30px;right:30px;top:23px}.top a{min-width:44px}}
+
+/* hero */
+.hero{max-width:1360px;margin:0 auto;padding:52px 28px 36px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,4.8vw,58px);max-width:17em;line-height:1.06}
+.hero p.lead{font-size:18px;color:var(--ink2);margin-top:18px;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:9px 18px;border-radius:999px;font-weight:600;font-size:14.5px;transition:all .2s}
+.btn:hover{background:var(--ink);color:#FBF8F1}
+.btn.solid{background:var(--red);border-color:var(--red);color:#FBF8F1}.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.hero .presets{display:flex;gap:6px;align-items:center;margin-left:6px;color:var(--ink2);font-size:14px}
+.chip{border:1.5px solid var(--line);background:var(--white);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink);transition:all .15s}
+.chip:hover{border-color:var(--saffron)}
+.chip[aria-pressed=true]{background:var(--red);color:#FBF8F1;border-color:var(--red)}
+.toy{width:100%;height:auto;max-width:270px;justify-self:end}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:28px;gap:18px}.toy{max-width:110px;justify-self:start;order:-1}}
+
+/* layout */
+.shell{max-width:1360px;margin:0 auto;padding:0 28px 120px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:52px}
+main{min-width:0}
+
+section.step{display:none;padding:36px 0 36px;border-top:1px solid var(--line)}
+section.step.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.step-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+
+.stepno{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.stepno i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.lead{font-size:18px;color:var(--ink2);max-width:62ch}
+
+/* summary */
+aside.summary{position:sticky;top:92px;align-self:start;background:linear-gradient(160deg,#121C36 0%,#1B2A4A 100%);color:#FBF8F1;border:1.5px solid var(--saffron);border-radius:20px;padding:22px;margin-top:8px;box-shadow:0 16px 36px -10px rgba(18,28,54,0.35)}
+.summary h2{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px;color:var(--saffron)}
+.sum-market{font:700 28px var(--display);margin-bottom:2px;color:#FBF8F1}
+.sum-sub{font-size:13.5px;color:#CBD5E1;margin-bottom:16px;min-height:20px}
+.sum-profit{font:700 40px/1 var(--mono);letter-spacing:-.02em;color:#6EE7B7}
+.sum-profit.neg{color:#FCA5A5}
+.sum-profit small{display:block;font:500 13px var(--body);color:#CBD5E1;letter-spacing:0;margin-top:6px}
+dl.sum-list{margin:18px 0 0;display:grid;grid-template-columns:1fr auto;gap:9px 14px}
+dl.sum-list dt{color:#CBD5E1;font-size:14.5px}
+dl.sum-list dd{margin:0;text-align:right;font:600 16px var(--mono);color:#FBF8F1}
+dl.sum-list dd.neg{color:#FCA5A5}
+.rod{margin-top:20px}
+.rod-track{position:relative;height:14px;border-radius:9px;background:rgba(255,255,255,.14)}
+.rod-fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--saffron),#F3C35A)}
+.rod-be{position:absolute;top:-5px;bottom:-5px;width:3px;background:#fff;border-radius:2px}
+.rod-lab{display:flex;justify-content:space-between;font-size:12.5px;color:#CBD5E1;margin-top:8px}
+.sum-notes{margin-top:14px;display:grid;gap:6px}
+.sum-note{font-size:13px;line-height:1.35;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
+.sum-note.warn{background:rgba(212,175,55,.22);color:#FBEDC3}
+.sum-toggle{display:none}
+@media (max-width:1180px){
+  .shell{grid-template-columns:1fr;gap:0}
+  aside.summary{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;border-radius:20px 20px 0 0;z-index:40;padding:12px 18px 14px;max-height:82vh;overflow:auto}
+  aside.summary .sum-head>div:first-child,aside.summary dl.sum-list,aside.summary .rod,aside.summary .sum-notes{display:none}
+  aside.summary.open .sum-head>div:first-child{display:block}
+  aside.summary.open dl.sum-list{display:grid}
+  aside.summary.open .rod,aside.summary.open .sum-notes{display:block}
+  aside.summary.open .sum-notes{display:grid}
+  .sum-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .sum-profit{font-size:28px}
+  .sum-toggle{display:block;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+  body{padding-bottom:84px}
+}
+
+/* tools & controls */
+.tool{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:0 8px 24px -10px rgba(18,28,54,0.08)}
+.tool h4{font:700 17px var(--display);margin:0 0 4px;color:var(--ink)}
+.tool .hint{margin-bottom:10px}
+.ctls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}
+@media (max-width:760px){.ctls{grid-template-columns:1fr}}
+.ctl{padding:6px 0}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ctl label{font-weight:600;font-size:14.5px}
+.ctl .num{display:flex;align-items:center;gap:4px;font-weight:600;color:var(--ink2)}
+.ctl .num input{width:82px;text-align:right;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;font:600 14.5px var(--mono);background:#fff;color:var(--ink)}
+.ctl .eff{font:700 13px var(--mono);color:var(--red);min-width:48px;text-align:right}
+.ctl .hint{font-size:12.5px;color:var(--ink3);margin:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;margin:0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--red) var(--p),#DCE0E7 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid var(--red);box-shadow:0 1px 4px rgba(18,28,54,.3)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin:4px 0 8px}
+.seg button{border:0;background:transparent;padding:6px 14px;font-weight:600;font-size:13.5px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#FBF8F1}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--white);border-radius:10px;overflow:hidden}
+th{font-weight:700;text-align:left;color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding:10px;background:rgba(212,175,55,0.18);border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--mono)}
+tr.hl td{background:rgba(107,29,47,.08)}
+tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.tscroll{overflow-x:auto;margin:8px 0 14px;border-radius:10px;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--tint);color:var(--ink2)}
+.tag.good{background:#dcefe6;color:#14532D}.tag.warn{background:#fbebc8;color:#7a5200}.tag.bad{background:#f8dcd8;color:#6B1D2F}
+
+/* horizontal bars */
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:12px;align-items:center;padding:6px 0}
+.hb-l{font-weight:600;font-size:14.5px;line-height:1.2}.hb-l small{display:block;font-weight:400;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.hb-t{position:relative;height:20px;background:#E5E0D6;border-radius:10px;overflow:visible;display:flex}
+.hb-t i{display:block;height:100%;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.hb-t i:first-child{border-radius:10px 0 0 10px}.hb-t i:last-child{border-radius:0 10px 10px 0}.hb-t i:only-child{border-radius:10px}
+.hb-t .ref{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.hb-t .ref em{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font:600 12px var(--body);white-space:nowrap;color:var(--ink);font-style:normal}
+.hb-v{font:700 14.5px var(--mono);text-align:right}
+.hb.wide{grid-template-columns:230px minmax(0,1fr) 64px}
+@media (max-width:760px){.hb.wide{grid-template-columns:1fr 56px}.hb.wide .hb-t{grid-column:1/-1;order:3}.hb.wide .hb-v{grid-row:1;grid-column:2}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink2);margin:6px 0 4px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 8px}
+.stats div{padding:4px 20px;border-left:1.5px solid var(--line)}.stats div:first-child{padding-left:0;border-left:0}
+.stats b{display:block;font:700 clamp(24px,3vw,34px)/1.05 var(--mono)}
+.stats span{font-size:14px;color:var(--ink2)}
+@media (max-width:620px){.stats{grid-template-columns:1fr;gap:14px}.stats div{padding:0;border-left:0}}
+
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--red);padding:4px 0}
+.callout{border-left:4px solid var(--red);background:var(--white);padding:14px 18px;border-radius:0 14px 14px 0;margin:18px 0;box-shadow:0 4px 12px rgba(18,28,54,0.05)}
+.callout.warn{border-left-color:var(--saffron);background:#FDF8EA}
+.callout p:last-child{margin-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 20px;margin:14px 0}
+.kpis b{display:block;font:700 26px/1.1 var(--mono)}
+.kpis span{font-size:13.5px;color:var(--ink2)}
+.kpis .neg{color:var(--red)}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chart{width:100%;height:auto;display:block}
+
+/* timeline */
+.tl{position:relative;margin:14px 0 6px;background:var(--white);padding:14px;border-radius:12px;border:1px solid var(--line)}
+.tl-axis{display:grid;grid-template-columns:repeat(15,1fr);font-size:11.5px;color:var(--ink3);border-bottom:1px solid var(--line);padding-bottom:4px}
+.tl-row{position:relative;height:30px;border-bottom:1px dashed var(--line)}
+.tl-bar{position:absolute;top:5px;height:20px;border-radius:10px;font-size:12px;font-weight:600;color:#fff;padding:0 9px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-lab{position:absolute;top:6px;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+footer{max-width:1360px;margin:0 auto;padding:40px 28px 120px;border-top:1px solid var(--line);color:var(--ink2);font-size:14.5px}
+footer h3{margin-top:0}
+footer ul{margin:0 0 14px;padding-left:20px}
+@keyframes thread{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.toy .ring{transform-origin:50% 100%;animation:thread .7s cubic-bezier(.2,.8,.2,1) both}
+.toy .ring:nth-of-type(2){animation-delay:.08s}.toy .ring:nth-of-type(3){animation-delay:.16s}.toy .ring:nth-of-type(4){animation-delay:.24s}.toy .ring:nth-of-type(5){animation-delay:.32s}
+
+.ctl .rst{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);font-size:12px;display:inline-grid;place-items:center;visibility:hidden;margin-left:4px}
+.ctl .rst.vis{visibility:visible}
+.ctl .rst:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.mod-dot{display:none;width:7px;height:7px;border-radius:50%;background:var(--saffron);margin-right:6px;vertical-align:middle}
+.mod-dot.vis{display:inline-block}
+.sec-rst{float:right;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--tint);color:var(--ink);font-weight:600}
+.sec-rst:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav aria-label="Plan steps">
+    <a href="#s1"><i class="bead">1</i><span class="t">Product</span></a>
+    <a href="#s2"><i class="bead">2</i><span class="t">Edge</span></a>
+    <a href="#s3"><i class="bead">3</i><span class="t">Market</span></a>
+    <a href="#s4"><i class="bead">4</i><span class="t">Volume</span></a>
+    <a href="#s5"><i class="bead">5</i><span class="t">Money &amp; risk</span></a>
+    <a href="#s6"><i class="bead">6</i><span class="t">Access</span></a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div style="font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:10px;">Jayant Bhansali &ndash; DM274034</div>
+    <h1 id="hero-title" aria-live="polite">Send hand-made wooden toys to Japan.</h1>
+    <p class="lead">An export plan for hand-made wooden educational toys (HS 950300), built on 2025 Trade Map and MacMap data. Change the scorecard weights, volume, price or costs and every step recalculates.</p>
+    <div class="hero-actions">
+      <button class="btn solid" id="btn-start" type="button">Start with the product</button>
+      <button class="btn" id="btn-reset" type="button">Reset to base case</button>
+      <button class="btn" id="btn-copy" type="button">Copy scenario link</button>
+      <span class="presets">Try <button class="chip" data-p="cautious" type="button">Downside</button><button class="chip" data-p="stretch" type="button">Upside</button></span>
+    </div>
+  </div>
+  <svg class="toy" viewBox="0 0 260 360" role="img" aria-label="Channapatna wooden rings on a peg">
+    <defs>
+      <linearGradient id="gR" x1="0" x2="1"><stop offset="0" stop-color="#6B1D2F"/><stop offset=".35" stop-color="#A83850"/><stop offset="1" stop-color="#6B1D2F"/></linearGradient>
+      <linearGradient id="gI" x1="0" x2="1"><stop offset="0" stop-color="#121C36"/><stop offset=".35" stop-color="#2E4374"/><stop offset="1" stop-color="#121C36"/></linearGradient>
+      <linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#A37B1C"/><stop offset=".35" stop-color="#E5C76B"/><stop offset="1" stop-color="#A37B1C"/></linearGradient>
+      <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#14532D"/><stop offset=".35" stop-color="#2E7D4F"/><stop offset="1" stop-color="#14532D"/></linearGradient>
+      <linearGradient id="gW" x1="0" x2="1"><stop offset="0" stop-color="#8A6439"/><stop offset=".4" stop-color="#D1A778"/><stop offset="1" stop-color="#8A6439"/></linearGradient>
+    </defs>
+    <ellipse cx="130" cy="338" rx="108" ry="14" fill="#121C36" opacity=".12"/>
+    <rect x="22" y="304" width="216" height="30" rx="15" fill="url(#gW)"/>
+    <rect x="122" y="34" width="16" height="276" rx="6" fill="url(#gW)"/>
+    <g class="ring"><rect x="40" y="250" width="180" height="56" rx="26" fill="url(#gR)"/></g>
+    <g class="ring"><rect x="55" y="202" width="150" height="52" rx="24" fill="url(#gI)"/></g>
+    <g class="ring"><rect x="70" y="158" width="120" height="48" rx="22" fill="url(#gS)"/></g>
+    <g class="ring"><rect x="85" y="118" width="90" height="44" rx="20" fill="url(#gL)"/></g>
+    <g class="ring"><circle cx="130" cy="86" r="34" fill="url(#gR)"/></g>
+  </svg>
+</div>
+
+<div class="shell">
+<main id="main">
+
+<section class="step" id="s1">
+  <div class="stepno"><i style="background:var(--red)"></i>Step 1 of 6: Product and code</div>
+  <h2>What we are exporting</h2>
+  <p class="lead">Hand-made wooden educational toys: puzzles, stacking and construction sets, turned animals and simple instruments, made by artisans in a craft cluster.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Code</th><th>What it covers</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><b>950300</b></td><td>Wheeled toys, dolls, other toys, scale models and puzzles (HS 6-digit)</td><td>All market evidence (Trade Map)</td></tr>
+      <tr class="hl"><td><b>950300000</b></td><td>Japan's single national tariff line under HS 950300 (covers all wooden educational toys)</td><td>Primary target: Japan tariff &amp; 15-NTM check (MacMap)</td></tr>
+      <tr><td><b>95030020</b></td><td>Non-electronic toys (India 8-digit ITC-HS export code)</td><td>India export growth check (TradeStat: $97.80M, +24.21% YoY)</td></tr>
+      <tr><td>9503006110</td><td>Wooden puzzles, hand-made (EU/Poland TARIC code)</td><td>Wave 2 / Plan B compliance check (MacMap)</td></tr>
+    </tbody>
+  </table></div>
+<div class="step-nav"><span></span><button class="btn solid" type="button" onclick="goStep('s2')">Next: Step 2 (Edge) &rarr;</button></div>
+</section>
+
+<section class="step" id="s2">
+  <div class="stepno"><i style="background:var(--indigo)"></i>Step 2 of 6: Edge</div>
+  <h2>Does India have an edge?</h2>
+  <p class="lead" id="edge-lead"></p>
+  <div class="stats" id="stat-row"></div>
+  <h3>Revealed comparative advantage</h3>
+  <div id="rca-chart"></div>
+  <details><summary>Show the inputs</summary><div class="tscroll" id="rca-inputs"></div></details>
+  <h3>Price: where India sits</h3>
+  <p class="small" id="uv-lead"></p>
+  <div id="uv-chart"></div>
+  <h3>Closest rivals</h3>
+  <div id="sim-chart"></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s1')">&larr; Previous: Product</button><button class="btn solid" type="button" onclick="goStep('s3')">Next: Step 3 (Market) &rarr;</button></div>
+</section>
+
+<section class="step" id="s3">
+  <div class="stepno"><i style="background:var(--saffron)"></i>Step 3 of 6: Market choice</div>
+  <h2>Which market first?</h2>
+  <p class="lead">The five largest importers left after screening, scored on size, growth, price and India's existing foothold. <b>Why not USA?</b> USA ($14.7B) reports in Units ($1.93/u vs $/ton), shrank -7% (5Y), and already takes 50.2% ($100.5M) of India's toy exports—so it is kept as an incumbent hedge rather than a diversification target.</p>
+  <div id="marketMap" style="height:340px;border-radius:14px;border:1.5px solid var(--line);margin:14px 0;"></div>
+  <p class="small">Burgundy = Chosen #1 Market (updates live) &bull; Dashed Gold Line = Sea Route (Nhava Sheva &rarr; Tokyo, 22&ndash;28d) &bull; Navy = Shortlist &bull; Slate = USA Hedge &bull; Gold = India Origin.</p>
+  <details><summary>How the shortlist was built</summary><div class="tscroll"><table class="compact" id="uni-table"></table></div></details>
+  <div class="tscroll"><table id="mk-table"></table></div>
+
+  <div class="tool">
+    <h4>Scorecard weights</h4>
+    <div class="ctls" data-mount="wts"></div>
+    <div>
+      <span class="small">Presets </span>
+      <button class="chip" data-w="foot" type="button">Foothold-first (base)</button>
+      <button class="chip" data-w="bal" type="button">Balanced</button>
+      <button class="chip" data-w="grow" type="button">Growth-led</button>
+      <button class="chip" data-w="price" type="button">Price-led</button>
+      <button class="chip" data-w="size" type="button">Size-led</button>
+    </div>
+    <div style="margin-top:10px"><span class="small">India's share counts as </span>
+      <span class="seg" role="group"><button data-dir="foot" type="button">Foothold (higher is better)</button><button data-dir="head" type="button">Headroom (lower is better)</button></span></div>
+  </div>
+
+  <div id="score-viz"></div>
+  <div class="callout" id="choice"></div>
+  <h3>How robust is the ranking?</h3>
+  <div id="robust"></div>
+  <h3>Why Japan first: China+1 opportunity (#18, +20.4% CAGR)</h3>
+  <div class="tscroll"><table class="compact" id="sup-table"></table></div>
+  <p class="small" id="mirror-note"></p>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s2')">&larr; Previous: Edge</button><button class="btn solid" type="button" onclick="goStep('s4')">Next: Step 4 (Volume) &rarr;</button></div>
+</section>
+
+<section class="step" id="s4">
+  <div class="stepno"><i style="background:var(--leaf)"></i>Step 4 of 6: How much</div>
+  <h2>How much can we sell in year one?</h2>
+  <div class="tool"><h4>Volume</h4><div class="ctls" data-mount="vol"></div></div>
+  <div class="tool"><h4>Workshop capacity</h4><div class="ctls" data-mount="cap"></div></div>
+  <div class="tool"><h4>Buyers needed</h4><div class="ctls" data-mount="fun"></div></div>
+  <div id="vol-out"></div>
+  <h3>Top-down check</h3>
+  <div id="topdown"></div>
+  <h3>Price</h3>
+  <div class="tool"><div class="ctls" data-mount="price"></div></div>
+  <div id="price-out"></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s3')">&larr; Previous: Market</button><button class="btn solid" type="button" onclick="goStep('s5')">Next: Step 5 (Money &amp; Risk) &rarr;</button></div>
+</section>
+
+<section class="step" id="s5">
+  <div class="stepno"><i style="background:var(--red)"></i>Step 5 of 6: Money and risk</div>
+  <h2>What does it earn, and what breaks it?</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start;">
+    <div>
+      <div class="tool" style="margin-top:0"><h4>Costs</h4><div class="ctls" data-mount="cost"></div></div>
+      <div id="money-out"></div>
+    </div>
+    <div class="tool" style="position:sticky;top:92px;margin-top:0;">
+      <h4>Break-even chart (Live)</h4>
+      <div id="pv-chart"></div>
+    </div>
+  </div>
+  <h3>Stress tests</h3>
+  <div class="tool"><h4>Combined worst case</h4><div class="ctls" data-mount="stress"></div></div>
+  <div class="tscroll" id="scen-table"></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s4')">&larr; Previous: Volume</button><button class="btn solid" type="button" onclick="goStep('s6')">Next: Step 6 (Access &amp; Plan) &rarr;</button></div>
+</section>
+
+<section class="step" id="s6">
+  <div class="stepno"><i style="background:var(--indigo)"></i>Step 6 of 6: Access and plan</div>
+  <h2>Is the door open?</h2>
+  <p class="lead">Yes on duty, and the real work is compliance. The rules are the same for India and its two main rivals.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Corridor (MacMap)</th><th>MFN duty</th><th>Preferential</th><th>Trade remedies</th><th class="n">Measures</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><b>India to Japan</b><br><small>950300000 (single national line)</small></td><td>0%</td><td>Not needed</td><td>None shown*</td><td class="n">15</td></tr>
+      <tr><td>China to Japan<br><small>950300000</small></td><td>0%</td><td>Not needed</td><td>No remedies</td><td class="n">15</td></tr>
+      <tr><td>Viet Nam to Japan<br><small>950300000</small></td><td>0%</td><td>Not needed</td><td>No remedies</td><td class="n">15</td></tr>
+      <tr><td>India to Poland (Wave 2 / Plan B)<br><small>9503006110, wooden puzzles</small></td><td>0%</td><td>Not needed</td><td>None shown*</td><td class="n">49</td></tr>
+    </tbody>
+  </table></div>
+  <h3>The 15 measures in Japan (MacMap)</h3>
+  <div id="ntm-viz"></div>
+  <h3>Year-one plan</h3>
+  <div id="timeline"></div>
+  <h3>Plan B</h3>
+  <div class="callout" id="planb"></div>
+<div class="step-nav"><button class="btn" type="button" onclick="goStep('s5')">&larr; Previous: Money &amp; Risk</button><span></span></div>
+</section>
+</main>
+
+<aside class="summary" id="sum" aria-label="Plan summary">
+  <div class="sum-head">
+    <div>
+      <h2>Plan summary</h2>
+      <div class="sum-market" id="sum-market">Poland</div>
+      <div class="sum-sub" id="sum-sub"></div>
+    </div>
+    <div><div class="sum-profit" id="sum-profit">$0<small>Profit in year one</small></div></div>
+    <button class="sum-toggle" id="sum-toggle" type="button" aria-expanded="false">Details</button>
+  </div>
+  <dl class="sum-list">
+    <dt>Volume</dt><dd id="sum-vol"></dd>
+    <dt>Revenue</dt><dd id="sum-rev"></dd>
+    <dt>Break-even</dt><dd id="sum-be"></dd>
+    <dt>Worst-case profit</dt><dd id="sum-worst"></dd>
+  </dl>
+  <div class="rod" aria-hidden="true">
+    <div class="rod-track"><div class="rod-fill" id="rod-fill"></div><div class="rod-be" id="rod-be"></div></div>
+    <div class="rod-lab"><span>0</span><span id="rod-lab-be"></span><span id="rod-lab-cap"></span></div>
+  </div>
+  <div class="sum-notes" id="sum-notes"></div>
+</aside>
+</div>
+
+<footer>
+  <h3>Sources and assumptions</h3>
+  <p>ITC Trade Map (2025, HS 950300), ITC Market Access Map, and India TradeStat EIDB. FX: ₹92.91/USD (RBI/FBIL), €1=$1.0957 (ECB, 27 Nov 2026).</p>
+</footer>
+
+<script>
+const DATA={"world":{"exports":63588251.0,"g5":-3.0,"g2":-3.0,"totalAll":25470867151.0,"avgUV":10741.720373739554,"tonN":127,"tonCov":0.9422344379661337},"india":{"exports":200155.0,"share":0.31476726730540205,"rank":26,"n":225,"g5":3.0,"g2":16.0,"top":[["United States of America",50.2],["United Kingdom",8.5],["Poland",5.6],["Netherlands",4.1]],"total":446551641.0},"rca":[{"name":"India","toys":200155.0,"total":446551641.0},{"name":"Germany","toys":2423640.0,"total":1765863083.0},{"name":"Viet Nam","toys":2539282.0,"total":472928769.0},{"name":"China","toys":35810545.0,"total":3776380766.0},{"name":"Czech Republic","toys":4018403.0,"total":282032942.0}],"sim":[{"name":"Viet Nam","idx":70.8,"top":[["United States of America",41.5],["China",13.4],["Japan",12.9],["United Kingdom",5.5]]},{"name":"China","idx":56.0,"top":[["United States of America",24.1],["Japan",5.6],["United Kingdom",4.3],["Germany",3.7]]},{"name":"Germany","idx":30.8,"top":[["Poland",14.4],["France",12.9],["Austria",12.0],["Switzerland",8.4]]},{"name":"Czech Republic","idx":28.5,"top":[["Germany",25.8],["Poland",10.7],["France",8.8],["Belgium",6.2]]},{"name":"Belgium","idx":23.5,"top":[["United Kingdom",40.5],["France",19.8],["Netherlands",16.8],["Germany",9.1]]}],"markets":[{"name":"Germany","imp":4524322.0,"g5":1.0,"g2":21.0,"uv":15802.510618084274,"share":0.314456,"indiaRep":6464.0,"ig5":-11.0,"ig2":-11.0},{"name":"Japan","imp":3238748.0,"g5":6.0,"g2":15.0,"uv":19884.746678454776,"share":0.06675419,"indiaRep":967.0,"ig5":-5.0,"ig2":83.0},{"name":"United Kingdom","imp":3183378.0,"g5":1.0,"g2":8.0,"uv":12631.700494018212,"share":0.6743466,"indiaRep":17005.0,"ig5":-3.0,"ig2":5.0},{"name":"France","imp":2637710.0,"g5":-2.0,"g2":11.0,"uv":14210.268290054952,"share":0.3303244,"indiaRep":2349.0,"ig5":-7.0,"ig2":-9.0},{"name":"Poland","imp":2190206.0,"g5":5.0,"g2":29.0,"uv":14190.234926723077,"share":0.8725207,"indiaRep":11183.0,"ig5":37.0,"ig2":52.0}],"universe":[{"rank":1,"name":"United States","imp":14736796.0,"status":"Not scored","note":"Reports Units ($1.93/u vs $/ton), shrank -7% (5Y), and already takes 50.2% ($100.5M) of India exports. Kept as incumbent hedge."},{"rank":2,"name":"Germany","imp":4524322.0,"status":"Shortlisted","note":""},{"rank":3,"name":"Japan","imp":3238748.0,"status":"Shortlisted","note":""},{"rank":4,"name":"United Kingdom","imp":3183378.0,"status":"Shortlisted","note":""},{"rank":5,"name":"France","imp":2637710.0,"status":"Shortlisted","note":""},{"rank":6,"name":"Poland","imp":2190206.0,"status":"Shortlisted","note":""},{"rank":7,"name":"Netherlands","imp":1895571.0,"status":"Excluded","note":"Re-export hub"},{"rank":8,"name":"Canada","imp":1819082.0,"status":"Not scored","note":"No quantity"},{"rank":9,"name":"China","imp":1685017.0,"status":"Excluded","note":"Manufacturing hub"},{"rank":10,"name":"Czech Republic","imp":1490640.0,"status":"Excluded","note":"Hub"},{"rank":11,"name":"Australia","imp":1377018.0,"status":"Not scored","note":"No quantity"},{"rank":12,"name":"Italy","imp":1307182.0,"status":"Not shortlisted","note":"6th after screening"},{"rank":13,"name":"Spain","imp":1199010.0,"status":"Not scored","note":"No quantity"},{"rank":14,"name":"Belgium","imp":1186548.0,"status":"Excluded","note":"Re-export hub"},{"rank":15,"name":"Mexico","imp":1159752.0,"status":"Not shortlisted","note":"Outside top 5"},{"rank":16,"name":"Hong Kong","imp":1042542.0,"status":"Excluded","note":"Re-export hub"},{"rank":17,"name":"South Korea","imp":1026780.0,"status":"Not shortlisted","note":"Outside top 5"},{"rank":18,"name":"Russia","imp":883610.0,"status":"Excluded","note":"Sanctions risk"}],"poland":{"imp":2190206.0,"g5":5.0,"g2":29.0,"uv":14190.234926723077,"suppliers":[{"rank":1,"name":"China","val":869981.0,"sh":39.7214,"uv":9502.69,"g5":4.0,"g2":15.0},{"rank":2,"name":"Germany","val":458641.0,"sh":20.9405,"uv":24672.71,"g5":-3.0,"g2":62.0},{"rank":3,"name":"Czech Republic","val":246875.0,"sh":11.2718,"uv":32534.92,"g5":10.0,"g2":56.0},{"rank":4,"name":"Hungary","val":195891.0,"sh":8.9440,"uv":22601.94,"g5":29.0,"g2":18.0},{"rank":5,"name":"Viet Nam","val":75401.0,"sh":3.4426,"uv":14210.52,"g5":28.0,"g2":25.0},{"rank":6,"name":"Italy","val":48865.0,"sh":2.2311,"uv":14551.82,"g5":13.0,"g2":24.0},{"rank":7,"name":"Netherlands","val":41787.0,"sh":1.9079,"uv":10665.39,"g5":0.0,"g2":11.0},{"rank":8,"name":"Indonesia","val":31381.0,"sh":1.4328,"uv":19088.20,"g5":11.0,"g2":50.0},{"rank":9,"name":"Denmark","val":24680.0,"sh":1.1268,"uv":13841.84,"g5":3.0,"g2":-35.0},{"rank":10,"name":"Malaysia","val":19886.0,"sh":0.9080,"uv":10645.61,"g5":69.0,"g2":21.0},{"rank":11,"name":"India","val":19110.0,"sh":0.8725,"uv":13679.31,"g5":32.0,"g2":72.0},{"rank":12,"name":"France","val":15757.0,"sh":0.7194,"uv":16852.41,"g5":-24.0,"g2":26.0}]}};
+(function(){
+'use strict';
+const D=DATA,FX0=92.91,WT=0.5,IMPM=1.8,RETM=2.0,VAT=1.10,FRT=1.50,EURUSD=1.0957;
+const BASE={uw:380,wk:40,art:12,upa:40,yld:95,pwk:48,fo:10,fs:1100,ro:6,rs:700,price:10.5,vc:5.27,rec:24000,once:8000,fx:92.91,sP:-10,sV:-20,sC:10,w:{v:25,g:35,u:25,s:15},dir:'foot'};
+const PRESETS={cautious:{uw:300,wk:40,price:9.80,vc:5.45,fo:8,ro:4},stretch:{uw:440,wk:40,price:11.20,vc:5.10,fo:12,ro:7}};
+const WSETS={foot:{v:20,g:20,u:20,s:40},bal:{v:30,g:30,u:20,s:20},grow:{v:15,g:50,u:20,s:15},price:{v:20,g:20,u:45,s:15},size:{v:50,g:20,u:15,s:15}};
+let S=JSON.parse(JSON.stringify(BASE));
+const $=id=>document.getElementById(id),MINUS='\u2212';
+const n0=v=>Math.round(v).toLocaleString('en-US');
+const usd=(v,d=0)=>(v<0?MINUS:'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const susd=v=>(v>=0?'+':MINUS)+'$'+Math.abs(Math.round(v)).toLocaleString('en-US');
+const pc=(v,d=1)=>(v<0?MINUS:'')+Math.abs(v).toFixed(d)+'%';
+const nm=n=>({'United States of America':'United States'}[n]||n);
+
+
+const COORDS={"Japan":[35.68,139.69],"Poland":[52.23,21.01],"Germany":[51.16,10.45],"United Kingdom":[51.51,-0.13],"France":[48.86,2.35]};
+let mMap=null, mapMarkers={};
+try{
+  mMap=L.map('marketMap').setView([28,60],2);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri'}).addTo(mMap);
+  L.circleMarker([12.65,77.21],{radius:8,color:'#D4AF37',fillColor:'#D4AF37',fillOpacity:0.95}).addTo(mMap).bindPopup('<b>India (Origin)</b><br>Channapatna / Bengaluru Cluster');
+  L.circleMarker([39.83,-98.58],{radius:7,color:'#64748B',fillColor:'#64748B',fillOpacity:0.75}).addTo(mMap).bindPopup('<b>USA (Incumbent Hedge)</b><br>$100.5M (50.2% of India exports)');
+  // Sea route India (Nhava Sheva) -> Malacca/Singapore -> Tokyo, Japan
+  L.polyline([[12.65,77.21],[18.95,72.95],[1.26,103.82],[22.3,114.2],[35.68,139.69]],{color:'#C59B27',weight:3,dashArray:'6, 6',opacity:0.9}).addTo(mMap).bindPopup('<b>Primary Sea Route</b><br>Nhava Sheva &rarr; Tokyo (22-28 days, $1.50/u)');
+  D.markets.forEach(m=>{
+    mapMarkers[m.name]=L.circleMarker(COORDS[m.name],{radius:8,color:'#121C36',fillColor:'#121C36',fillOpacity:0.85}).addTo(mMap)
+      .bindPopup(`<b>${m.name}</b><br>Imports: $${(m.imp/1000).toFixed(1)}M | 5Y: ${m.g5}%<br>UV: $${Math.round(m.uv).toLocaleString()}/t | India Share: ${m.share.toFixed(3)}%`);
+  });
+}catch(_){}
+
+const CTL={
+ vol:[{k:'uw',l:'Units a week',min:50,max:600,step:5,u:'units'},{k:'wk',l:'Weeks of supply',min:8,max:52,step:1,u:'weeks'}],
+ cap:[{k:'art',l:'Artisans',min:2,max:30,step:1},{k:'upa',l:'Units/artisan/wk',min:10,max:80,step:1},{k:'yld',l:'Yield',min:70,max:100,step:1,u:'%'},{k:'pwk',l:'Prod weeks',min:20,max:52,step:1,u:'weeks'}],
+ fun:[{k:'fo',l:'First orders',min:1,max:20,step:1},{k:'fs',l:'First-order size',min:200,max:3000,step:50,u:'units'},{k:'ro',l:'Reorders',min:0,max:15,step:1},{k:'rs',l:'Reorder size',min:100,max:2000,step:50,u:'units'}],
+ price:[{k:'price',l:'FOB price per unit',min:4,max:10,step:0.05,p:'$'}],
+ cost:[{k:'vc',l:'Variable cost/unit',min:2,max:6,step:0.05,p:'$'},{k:'rec',l:'Recurring fixed/yr',min:10000,max:40000,step:500,p:'$'},{k:'once',l:'One-off fixed',min:0,max:20000,step:500,p:'$'},{k:'fx',l:'Rupees per dollar',min:80,max:100,step:0.05}],
+ stress:[{k:'sP',l:'Price shock',min:-30,max:0,step:1,u:'%'},{k:'sV',l:'Volume shock',min:-50,max:0,step:1,u:'%'},{k:'sC',l:'Cost shock',min:0,max:30,step:1,u:'%'}],
+ wts:[{k:'w.v',l:'Import value',min:0,max:100,step:1,eff:1},{k:'w.g',l:'5-year growth',min:0,max:100,step:1,eff:1},{k:'w.u',l:'Unit value',min:0,max:100,step:1,eff:1},{k:'w.s',l:'India\'s share',min:0,max:100,step:1,eff:1}]
+};
+const getp=(o,p)=>p.split('.').reduce((a,k)=>a[k],o),setp=(o,p,v)=>{const a=p.split('.');const l=a.pop();a.reduce((x,k)=>x[k],o)[l]=v;};
+function mount(){document.querySelectorAll('[data-mount]').forEach(el=>{el.innerHTML=CTL[el.dataset.mount].map(c=>{const id='c-'+c.k.replace('.','-');return`<div class="ctl"><div class="row"><label for="${id}">${c.l}</label><span class="num">${c.p?`<span>${c.p}</span>`:''}<input type="number" id="${id}-n" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}">${c.u&&!c.eff?`<span>${c.u}</span>`:''}${c.eff?`<span class="eff" id="eff-${c.k.replace('.','-')}"></span>`:''}</span></div><input type="range" id="${id}" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`;}).join('');});}
+function syncInputs(){document.querySelectorAll('input[data-k]').forEach(i=>{if(document.activeElement===i&&i.type==='number')return;const v=getp(S,i.dataset.k);const dec=(String(i.step).split('.')[1]||'').length;i.value=i.type==='number'?(+v).toFixed(dec):v;if(i.type==='range'){const p=(v-i.min)/(i.max-i.min)*100;i.style.setProperty('--p',Math.max(0,Math.min(100,p))+'%');}});}
+document.addEventListener('input',e=>{const i=e.target;if(!i.dataset||!i.dataset.k)return;let v=parseFloat(i.value);if(isNaN(v))return;if(i.type==='number'){v=Math.max(+i.min,Math.min(+i.max,v));}setp(S,i.dataset.k,v);schedule();});
+
+function calc(o){o=o||{};const fx=o.fx!=null?o.fx:S.fx,k=FX0/fx,price=S.price*(1+(o.p||0)),cap=S.art*S.upa*(S.yld/100)*S.pwk,plan=S.uw*S.wk,vol=Math.min(plan,cap)*(1+(o.v||0)),vc=S.vc*k*(1+(o.c||0)),rec=S.rec*k,fixed=rec+S.once,cm=price-vc;return{price,cap,plan,vol,vc,rec,fixed,cm,rev:vol*price,profit:vol*cm-fixed,profit2:vol*cm-rec,be:cm>0?fixed/cm:Infinity,be2:cm>0?rec/cm:Infinity};}
+function scenarios(){return[{n:'Base case',o:{}},{n:'Price falls 15%',o:{p:-.15}},{n:'Missed season (-35% vol)',o:{v:-.35}},{n:'Rupee 10% stronger',o:{fx:S.fx/1.1}},{n:'Combined worst case',o:{p:S.sP/100,v:S.sV/100,c:S.sC/100},worst:true},{n:'Upside (+15% vol, +5% price)',o:{v:.15,p:.05}}].map(s=>Object.assign(s,{r:calc(s.o)}));}
+
+const M=D.markets,mm=a=>{const lo=Math.min(...a),hi=Math.max(...a);return a.map(x=>hi===lo?.5:(x-lo)/(hi-lo));};
+const XB={v:mm(M.map(m=>Math.log10(m.imp))),g:mm(M.map(m=>m.g5)),u:mm(M.map(m=>m.uv)),s:mm(M.map(m=>m.share))};
+const getX=dir=>({v:XB.v,g:XB.g,u:XB.u,s:dir==='head'?XB.s.map(x=>1-x):XB.s});
+const norm=w=>{const t=w.v+w.g+w.u+w.s;return t>0?{v:w.v/t,g:w.g/t,u:w.u/t,s:w.s/t}:{v:.25,g:.25,u:.25,s:.25};};
+function score(){const X=getX(S.dir),w=norm(S.w);const rows=M.map((m,i)=>{const p={v:w.v*X.v[i]*100,g:w.g*X.g[i]*100,u:w.u*X.u[i]*100,s:w.s*X.s[i]*100};return{name:m.name,i,p,t:p.v+p.g+p.u+p.s};});rows.sort((a,b)=>b.t-a.t);rows.forEach((r,j)=>r.rank=j+1);return rows;}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const mcCache={};
+function monte(dir){if(mcCache[dir])return mcCache[dir];const X=getX(dir),r=rng(42),N=10000,first=M.map(()=>0),top2=M.map(()=>0);for(let n=0;n<N;n++){const g=[0,1,2,3].map(()=>-Math.log(1-r()));const t=g[0]+g[1]+g[2]+g[3];const sc=M.map((m,i)=>(g[0]*X.v[i]+g[1]*X.g[i]+g[2]*X.u[i]+g[3]*X.s[i])/t);const ord=sc.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);first[ord[0][1]]++;top2[ord[0][1]]++;top2[ord[1][1]]++;}return mcCache[dir]=M.map((m,i)=>({name:m.name,first:first[i]/N*100,top2:top2[i]/N*100})).sort((a,b)=>b.first-a.first);}
+function swapPoint(){const X=getX(S.dir),iP=M.findIndex(m=>m.name==='Poland'),iJ=M.findIndex(m=>m.name==='Japan');const rest=S.w.v+S.w.g+S.w.u,wv=rest?S.w.v/rest:1/3,wg=rest?S.w.g/rest:1/3,wu=rest?S.w.u/rest:1/3;const d=sw=>(1-sw)*(wv*(X.v[iP]-X.v[iJ])+wg*(X.g[iP]-X.g[iJ])+wu*(X.u[iP]-X.u[iJ]))+sw*(X.s[iP]-X.s[iJ]);const a=d(0)>=0,b=d(1)>=0;if(a&&b)return{mode:'always'};if(!a&&!b)return{mode:'never'};let lo=0,hi=1;for(let n=0;n<40;n++){const mid=(lo+hi)/2;((d(mid)>=0)===b)?hi=mid:lo=mid;}return{mode:b?'above':'below',sw:hi*100};}
+const CRIT=[['v','Import value','#1B2A4A'],['g','5-year growth','#14532D'],['u','Unit value','#D4AF37'],['s','India\'s share','#6B1D2F']];
+
+function hb(rows,o){o=o||{};return rows.map((r,ri)=>`<div class="hb${o.wide?' wide':''}"><div class="hb-l">${r.l}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="hb-t">${r.segs?r.segs.map(s=>`<i style="width:${Math.max(0,s.w)}%;background:${s.c}"></i>`).join(''):`<i style="width:${Math.max(0,Math.min(100,r.v/o.max*100))}%;background:${r.c}"></i>`}${o.ref!=null?`<b class="ref" style="left:${o.ref/o.max*100}%"><em>${ri===0?(o.refLab||''):''}</em></b>`:''}</div><div class="hb-v">${r.t}</div></div>`).join('');}
+
+function renderEdge(){
+  const w=D.world,ind=D.india,rc=D.rca.map(r=>({name:r.name,toys:r.toys,total:r.total,rca:(r.toys/r.total)/(w.exports/w.totalAll)})),irca=rc.find(r=>r.name==='India').rca;
+  $('edge-lead').innerHTML=`Not yet in toys overall (RCA ${irca.toFixed(2)}). But India's exports are growing +16% (2Y) while the world shrinks -3%.`;
+  $('stat-row').innerHTML=`<div><b>${usd(ind.exports/1000,1)}M</b><span>India's 2025 exports (${ind.share.toFixed(2)}% share)</span></div><div><b>Rank ${ind.rank}</b><span>among ${ind.n} exporters</span></div><div><b>+16%</b><span>2Y growth vs world -3%</span></div>`;
+  $('rca-chart').innerHTML=hb(rc.slice().sort((a,b)=>a.rca-b.rca).map(r=>({l:r.name,v:r.rca,c:r.name==='India'?'var(--red)':'var(--indigo)',t:r.rca.toFixed(2)})),{max:6.2,ref:1,refLab:'1.0'});
+  $('rca-inputs').innerHTML=`<table class="compact"><thead><tr><th>Exporter</th><th class="n">Toy exports</th><th class="n">All exports</th><th class="n">Share</th></tr></thead><tbody>${rc.map(r=>`<tr><td>${r.name}</td><td class="n">${n0(r.toys)}</td><td class="n">${n0(r.total)}</td><td class="n">${(r.toys/r.total*100).toFixed(3)}%</td></tr>`).join('')}</tbody></table>`;
+  $('uv-lead').innerHTML=`India reports Units ($0.35/u) while 127 exporters report Tons ($10,742/t avg). Inside Poland, every supplier is measured in $/ton.`;
+  const sup=D.poland.suppliers,pick=n=>sup.find(s=>s.name===n);
+  window.__uvrows=[['China',pick('China')],['India',pick('India')],['Poland avg',{uv:D.poland.uv}],['Viet Nam',pick('Viet Nam')],['Germany',pick('Germany')],['Czechia',pick('Czech Republic')]].map(([n,s])=>({l:n,v:s.uv,c:n==='India'?'var(--red)':(n==='Poland avg'?'var(--ink)':'var(--indigo)'),t:'$'+(s.uv/1000).toFixed(1)+'k'}));
+  window.__uvmax=36000;
+  $('uv-chart').innerHTML=hb(window.__uvrows,{max:36000});
+  $('sim-chart').innerHTML=hb(D.sim.map((r,i)=>({l:r.name,sub:'Top: '+r.top.slice(0,2).map(t=>nm(t[0])+' '+Math.round(t[1])+'%').join(', '),v:r.idx,c:i<3?'var(--red)':'#94A3B8',t:r.idx.toFixed(1)+'%'})),{max:100,wide:1});
+}
+function renderMarkets(){
+  $('uni-table').innerHTML=`<thead><tr><th>Rank</th><th>Importer</th><th class="n">Imports (M$)</th><th>Outcome</th></tr></thead><tbody>${D.universe.map(u=>`<tr${u.status==='Shortlisted'?' class="hl"':''}><td>${u.rank}</td><td>${u.name}</td><td class="n">${n0(u.imp/1000)}</td><td><span class="tag ${u.status==='Shortlisted'?'good':''}">${u.status}</span> <small>${u.note}</small></td></tr>`).join('')}</tbody>`;
+  const ord=['Poland','Japan','Germany','United Kingdom','France'].map(n=>M.find(m=>m.name===n));
+  $('mk-table').innerHTML=`<thead><tr><th>Market</th><th class="n">Imports 2025</th><th class="n">5Y growth</th><th class="n">$/ton</th><th class="n">India share</th></tr></thead><tbody>${ord.map(m=>`<tr${m.name==='Japan'?' class="hl"':''}><td><b>${m.name}</b></td><td class="n">${usd(m.imp/1000)}M</td><td class="n">${m.g5>0?'+':''}${m.g5.toFixed(0)}%</td><td class="n">${n0(m.uv)}</td><td class="n">${m.share.toFixed(3)}%</td></tr>`).join('')}</tbody>`;
+  const jsup=[
+    {rank:1,name:'China',sh:80.51,val:2557.1,g5:9.2},
+    {rank:2,name:'Viet Nam',sh:13.22,val:420.0,g5:16.0},
+    {rank:3,name:'Thailand',sh:1.35,val:43.0,g5:-0.4},
+    {rank:4,name:'Philippines',sh:1.22,val:38.7,g5:11.3},
+    {rank:5,name:'Chinese Taipei',sh:0.83,val:26.2,g5:-6.1},
+    {rank:6,name:'Indonesia',sh:0.42,val:13.4,g5:-1.3},
+    {rank:18,name:'India',sh:0.07,val:2.1,g5:20.4}
+  ];
+  $('sup-table').innerHTML=`<thead><tr><th>#</th><th>Supplier to Japan</th><th class="n">Share</th><th class="n">Value (M$)</th><th class="n">5Y CAGR</th></tr></thead><tbody>${jsup.map(s=>`<tr${s.name==='India'?' class="hl"':''}><td>${s.rank}</td><td>${s.name}</td><td class="n">${s.sh.toFixed(2)}%</td><td class="n">${s.val.toFixed(1)}</td><td class="n">${s.g5>0?'+':''}${s.g5.toFixed(1)}%</td></tr>`).join('')}</tbody>`;
+  $('mirror-note').innerHTML=`Japan imports 93.7% from China (80.5%) + Viet Nam (13.2%). India ranks #18 ($2.08M, 0.066%, +20.4% 5Y CAGR), creating a clear China+1 wedge.`;
+}
+
+function render(){
+  syncInputs();
+  const rows=score(),lead=rows[0],run=rows[1],b=calc(),sc=scenarios(),worst=sc.find(s=>s.worst).r,leadName=lead.name,lm=M.find(m=>m.name===leadName),pv=b.profit;
+  $('hero-title').textContent=`Send ${n0(b.vol)} hand-made wooden toys to Japan and ${pv>=0?'earn':'lose'} ${usd(Math.abs(pv))} in year one.`;
+  
+  $('score-viz').innerHTML=`<div class="legend">${CRIT.map(c=>`<span><i style="background:${c[2]}"></i>${c[1]}</span>`).join('')}</div>`+hb(rows.map(r=>({l:`${r.rank}. ${r.name}`,segs:CRIT.map(c=>({w:r.p[c[0]],c:c[2]})),t:r.t.toFixed(1)})),{max:100});
+  CRIT.forEach(c=>{const e=$('eff-w-'+c[0]);if(e)e.textContent=Math.round(norm(S.w)[c[0]]*100)+'%';});
+  document.querySelectorAll('[data-dir]').forEach(bn=>bn.setAttribute('aria-pressed',bn.dataset.dir===S.dir));
+  document.querySelectorAll('[data-w]').forEach(bn=>{const w=WSETS[bn.dataset.w];bn.setAttribute('aria-pressed',w.v===S.w.v&&w.g===S.w.g&&w.u===S.w.u&&w.s===S.w.s);});
+  $('choice').className='callout'+(leadName==='Japan'?'':' warn');
+  $('choice').innerHTML=`<p><b>Scorecard leader: ${leadName}</b> (${lead.t.toFixed(1)}), ahead of ${run.name} (${run.t.toFixed(1)}).</p>`;
+  const mc=monte(S.dir),sw=swapPoint(),wn=Math.round(norm(S.w).s*100);
+  let swTxt=sw.mode==='above'?`Poland overtakes Japan once India's share carries ~<b>${sw.sw.toFixed(0)}%</b> weight (currently ${wn}%).`:`Japan leads under these weights.`;
+  $('robust').innerHTML=`<div class="tscroll"><table class="compact"><thead><tr><th>Market</th><th class="n">Ranks #1</th><th class="n">Top-2</th></tr></thead><tbody>${mc.map(r=>`<tr${r.name==='Japan'?' class="hl"':''}><td>${r.name}</td><td class="n">${r.first.toFixed(0)}%</td><td class="n">${r.top2.toFixed(0)}%</td></tr>`).join('')}</tbody></table></div><p>${swTxt}</p>`;
+  const util=b.plan/b.cap*100,demand=S.fo*S.fs+S.ro*S.rs,dd=demand-b.plan;
+  $('vol-out').innerHTML=`<div class="kpis"><div><b>${n0(b.plan)}</b><span>planned</span></div><div><b>${n0(b.cap)}</b><span>capacity</span></div><div><b>${util.toFixed(0)}%</b><span>utilization</span></div><div><b>${n0(b.vol)}</b><span>units sold</span></div></div><div class="callout ${dd>=0?'':'warn'}"><p><b>${n0(demand)} units of orders</b> (${S.fo} first &times; ${n0(S.fs)} + ${S.ro} reorders &times; ${n0(S.rs)}).</p></div>`;
+  const impK=lm.imp,flowK=lm.share/100*lm.imp;
+  $('topdown').innerHTML=`<p>Year-one sales of <b>${usd(b.rev)}</b> = <b>${(b.rev/(impK*1000)*100).toFixed(4)}%</b> of ${leadName}'s imports and <b>${(b.rev/(flowK*1000)*100).toFixed(2)}%</b> of India's current flow (${usd(flowK/1000,1)}M).</p>`;
+  const kg=S.price/WT,shelf=(S.price+FRT)*IMPM*RETM*VAT;
+  $('price-out').innerHTML=`<p>At <b>${usd(kg,2)}/kg</b> FOB, estimated Japanese shelf price is <b>${usd(shelf)}</b> (~&yen;${n0(shelf*150)}) incl. 10% consumption tax.</p>`;
+  const fpu=b.vol>0?b.fixed/b.vol:0,ppu=b.price-b.vc-fpu,tot=Math.max(b.price,b.vc+fpu),ms=b.vol>0?(b.vol-b.be)/b.vol*100:0;
+  $('money-out').innerHTML=`<div class="kpis k3"><div><b>${usd(b.rev)}</b><span>revenue</span></div><div><b>${usd(b.cm,2)}</b><span>CM/unit</span></div><div><b class="${pv<0?'neg':''}">${susd(pv)}</b><span>Yr-1 profit</span></div><div><b>${isFinite(b.be)?n0(b.be):'never'}</b><span>break-even</span></div><div><b>${isFinite(b.be)?(b.be/b.cap*100).toFixed(0)+'%':'n/a'}</b><span>of capacity</span></div><div><b class="${ms<0?'neg':''}">${isFinite(b.be)?ms.toFixed(1)+'%':'n/a'}</b><span>margin of safety</span></div></div>`;
+  $('pv-chart').innerHTML=pvChart(b);
+  const mx=Math.max(...sc.map(s=>Math.abs(s.r.profit)),1);
+  $('scen-table').innerHTML=`<table><thead><tr><th>Scenario</th><th class="n">Units</th><th class="n">Break-even</th><th>Profit</th></tr></thead><tbody>${sc.map(s=>{const p=s.r.profit,w=Math.abs(p)/mx*50;return`<tr${s.worst?' class="hl"':''}><td>${s.n}</td><td class="n">${n0(s.r.vol)}</td><td class="n">${isFinite(s.r.be)?n0(s.r.be):'never'}</td><td style="min-width:190px"><div style="display:flex;align-items:center;gap:8px"><div style="position:relative;flex:1;height:14px"><span style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink3)"></span><span style="position:absolute;top:2px;height:10px;border-radius:5px;${p>=0?`left:50%;background:var(--leaf)`:`right:50%;background:var(--red)`};width:${w}%"></span></div><b style="min-width:70px;text-align:right">${susd(p)}</b></div></td></tr>`;}).join('')}</tbody></table>`;
+  $('planb').innerHTML=`<p><b>Trigger:</b> &lt;${Math.ceil(S.fo/2)} confirmed orders or &lt;${n0(Math.round(b.plan*0.5))} POs by <b>31 May 2027</b>. <b>Action:</b> Pivot to Poland (0% MFN, 49 NTMs, $19.1M India foothold).</p>`;
+  $('sum-market').textContent=leadName;$('sum-sub').textContent=`Scorecard leader, ${lead.t.toFixed(0)} pts`;
+  const sp=$('sum-profit');sp.className='sum-profit'+(pv<0?' neg':'');sp.innerHTML=`${susd(pv)}<small>Profit in year one</small>`;
+  $('sum-vol').textContent=n0(b.vol)+' units';$('sum-rev').textContent=usd(b.rev);$('sum-be').textContent=isFinite(b.be)?n0(b.be)+' units':'never';
+  const sw2=$('sum-worst');sw2.textContent=susd(worst.profit);sw2.className=worst.profit<0?'neg':'';
+  $('rod-fill').style.width=Math.min(100,b.vol/b.cap*100)+'%';$('rod-be').style.left=isFinite(b.be)?Math.min(100,b.be/b.cap*100)+'%':'100%';
+  $('rod-lab-be').textContent=isFinite(b.be)?'BE '+n0(b.be):'';$('rod-lab-cap').textContent='cap '+n0(b.cap);
+  $('sum-notes').innerHTML=`<div class="sum-note">${leadName==='Japan'?'Plan calibrated for Japan (15 NTMs, 0% MFN).':'Scorecard favours '+leadName+'.'}</div>`;
+}
+
+function pvChart(b){
+  const W=640,H=280,L=58,R=18,T=18,B=36,pw=W-L-R,ph=H-T-B,xmax=Math.max(b.cap,b.vol,isFinite(b.be)?b.be*1.15:0)*1.02||1,f=x=>b.fixed+b.vc*x,r=x=>b.price*x,ymax=Math.max(r(xmax),f(xmax))*1.05||1,X=x=>L+x/xmax*pw,Y=y=>T+ph-y/ymax*ph;
+  const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v/4)));const m=v/4/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;},ys=nice(ymax),xs=nice(xmax);
+  let g='';for(let y=0;y<=ymax;y+=ys)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#DCE0E7"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="12" fill="#475569">${y>=1000?'$'+(y/1000)+'k':'$'+y}</text>`;
+  for(let x=0;x<=xmax;x+=xs)g+=`<text x="${X(x)}" y="${H-14}" text-anchor="middle" font-size="12" fill="#475569">${x>=1000?(x/1000)+'k':x}</text>`;
+  const bx=isFinite(b.be)&&b.be<xmax?b.be:null;
+  if(bx!=null){g+=`<polygon points="${X(0)},${Y(r(0))} ${X(bx)},${Y(r(bx))} ${X(0)},${Y(f(0))}" fill="#6B1D2F" opacity=".10"/><polygon points="${X(bx)},${Y(r(bx))} ${X(xmax)},${Y(r(xmax))} ${X(xmax)},${Y(f(xmax))}" fill="#14532D" opacity=".13"/>`;}
+  g+=`<line x1="${X(0)}" y1="${Y(f(0))}" x2="${X(xmax)}" y2="${Y(f(xmax))}" stroke="#6B1D2F" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(r(xmax))}" stroke="#121C36" stroke-width="2.5"/>`;
+  if(bx!=null)g+=`<circle cx="${X(bx)}" cy="${Y(r(bx))}" r="6" fill="#fff" stroke="#121C36" stroke-width="2.5"/><text x="${X(bx)-8}" y="${Y(r(bx))-10}" text-anchor="end" font-size="12" font-weight="700" fill="#121C36">BE ${n0(b.be)}</text>`;
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+
+function renderStatic(){
+  $('ntm-viz').innerHTML=hb([{l:'Technical rules (TBT, Ch. B)',n:8,c:'var(--indigo)'},{l:'Sanitary & Traceability (SPS, Ch. A)',n:4,c:'var(--saffron)'},{l:'Licensing (Ch. E)',n:2,c:'var(--leaf)'},{l:'Import Monitoring (Ch. C)',n:1,c:'var(--red)'},{l:'SPS',n:0,c:'#94A3B8'}].map(p=>({l:p.l,v:p.n,c:p.c,t:String(p.n)})),{max:15});
+  const mo=['D','J','F','M','A','M','J','J','A','S','O','N','D','J','F'],items=[['ST Mark Testing',0,2,'var(--saffron)'],['Outreach & samples',1,5,'var(--indigo)'],['POs (50% by May 31)',3,6,'var(--red)'],['Production',5,8,'var(--leaf)'],['Ship to Tokyo (Jul 15)',6,10,'var(--indigo)'],['Q4 Sell-through',10,13,'var(--leaf)']];
+  $('timeline').innerHTML=`<div class="tl"><div class="tl-axis">${mo.map(m=>`<span>${m}</span>`).join('')}</div>${items.map(it=>`<div class="tl-row"><div class="tl-bar" style="left:${it[1]/15*100}%;width:${(it[2]-it[1])/15*100}%;background:${it[3]}">${it[0]}</div></div>`).join('')}</div>`;
+}
+
+let pend=false;function schedule(){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;render();});}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.p){Object.assign(S,PRESETS[t.dataset.p]);render();}
+  if(t.dataset.w){S.w=Object.assign({},WSETS[t.dataset.w]);render();}
+  if(t.dataset.dir){S.dir=t.dataset.dir;render();}
+  if(t.id==='btn-reset'){S=JSON.parse(JSON.stringify(BASE));render();}
+  if(t.id==='btn-start'){goStep('s1');}
+  if(t.id==='btn-copy'){try{const u=location.origin+location.pathname+'?s='+btoa(JSON.stringify(S));navigator.clipboard.writeText(u);t.textContent='Copied!';setTimeout(()=>t.textContent='Copy scenario link',1500);}catch(_){}}
+  if(t.id==='sum-toggle'){const s=$('sum');const o=s.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'Hide':'Details';}
+});
+mount();renderEdge();renderMarkets();renderStatic();render();
+
+window.goStep=function(id){
+  document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('.top a').forEach(a=>{
+    if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  });
+  if(id==='s3'&&mMap){setTimeout(()=>mMap.invalidateSize(),120);}
+  window.scrollTo({top:document.querySelector('.shell').offsetTop-80,behavior:'smooth'});
+};
+document.querySelectorAll('.top a').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();goStep(a.getAttribute('href').slice(1));});
+});
+goStep('s1');
+
+})();
+</script>
+</body>
+</html>
