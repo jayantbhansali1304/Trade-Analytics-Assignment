@@ -255,6 +255,7 @@ footer ul{margin:0 0 14px;padding-left:20px}
       <tr><td>9503006110</td><td>Wooden puzzles, hand-made (EU/Poland TARIC code)</td><td>Wave 2 / Plan B compliance check (MacMap)</td></tr>
     </tbody>
   </table></div>
+  <p class="small">Trade Map reports at 6 digits (HS 950300), so every global market comparison covers all of 950300. Japan uses a single national tariff line (<code>950300000</code>) under 950300, whereas India tracks non-electronic toys under <code>95030020</code> ($97.80M, +24.21% YoY in FY25) and the EU/Poland uses <code>9503006110</code> for hand-made wooden puzzles.</p>
 <div class="step-nav"><span></span><button class="btn solid" type="button" onclick="goStep('s2')">Next: Step 2 (Edge) &rarr;</button></div>
 </section>
 
@@ -355,12 +356,38 @@ footer ul{margin:0 0 14px;padding-left:20px}
       <tr><td>India to Poland (Wave 2 / Plan B)<br><small>9503006110, wooden puzzles</small></td><td>0%</td><td>Not needed</td><td>None shown*</td><td class="n">49</td></tr>
     </tbody>
   </table></div>
+  <p class="small">Trade remedies detail is a paid MacMap view for India, so "None shown*" reflects its headline answer; China and Viet Nam screenshots explicitly confirm "Japan does not apply any trade remedy on the selected product."</p>
+
   <h3>The 15 measures in Japan (MacMap)</h3>
   <div id="ntm-viz"></div>
+  <p>The three requirement groups that matter most for a small wooden-toy exporter:</p>
+  <div class="tscroll"><table>
+    <tbody>
+      <tr><td><b>Technical rules (TBT, Ch. B &mdash; 8 measures)</b></td><td>Japan Food Sanitation Act &amp; ST Mark: lead/phthalate chemical limits (B210, B220), mechanical/small-parts safety (B700, B820), and Japanese-language age/safety labelling (B310).</td></tr>
+      <tr><td><b>Sanitary &amp; Traceability (SPS, Ch. A &mdash; 4 measures)</b></td><td>Wood-packaging / ISPM-15 compliance, traceability (A850), and phytosanitary labelling/testing (A310, A820).</td></tr>
+      <tr><td><b>Licensing &amp; Monitoring (Ch. C=1, Ch. E=2)</b></td><td>Import-monitoring surveillance (C400) and non-automatic import licensing procedures (E100).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Rules and route</h3>
+  <p><b>Compliance:</b> Japan's Food Sanitation Act (for toys aimed at children under 6) and the voluntary-but-retail-standard <b>ST Mark</b> (Japan Toy Association) apply today. <b>Logistics:</b> Sea freight from <b>Channapatna &rarr; Nhava Sheva &rarr; Tokyo/Yokohama</b> takes 22&ndash;28 days (~$1.50/unit consolidated). Air freight from <b>Bengaluru (BLR) &rarr; Tokyo Narita (NRT)</b> takes 3&ndash;5 days (~$2.75/unit) and is reserved for samples or urgent restocks. Terms are FOB Nhava Sheva; ship Q4 stock by 15 July 2027 to preserve a 2-week buffer.</p>
+
   <h3>Year-one plan</h3>
   <div id="timeline"></div>
   <h3>Plan B</h3>
   <div class="callout" id="planb"></div>
+
+  <h3>Risks</h3>
+  <div class="tscroll"><table>
+    <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>What we do</th></tr></thead>
+    <tbody>
+      <tr><td>Too few buyers convert (A5&ndash;A6)</td><td><span class="tag bad">High</span></td><td><span class="tag bad">High</span></td><td>Take 30% deposits, lock 50% of POs (7,600 u) by 31 May 2027, and produce against confirmed orders.</td></tr>
+      <tr><td>ST Mark / Food Sanitation test failure</td><td><span class="tag warn">Medium</span></td><td><span class="tag bad">High</span></td><td>Use certified non-toxic lacquers/paints and pre-test samples at an accredited lab in Jan 2027.</td></tr>
+      <tr><td>Rupee strengthens 10%</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Quote FOB in USD and lock 60-day forward FX cover.</td></tr>
+      <tr><td>Ocean transit / port delay</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Ship by 15 July 2027 with a 2-week schedule buffer before Q4 peak.</td></tr>
+      <tr><td>Buyer 60-day credit terms</td><td><span class="tag warn">Medium</span></td><td><span class="tag warn">Medium</span></td><td>Use ECGC export credit insurance alongside a 30% advance deposit.</td></tr>
+    </tbody>
+  </table></div>
 <div class="step-nav"><button class="btn" type="button" onclick="goStep('s5')">&larr; Previous: Money &amp; Risk</button><span></span></div>
 </section>
 </main>
@@ -391,7 +418,17 @@ footer ul{margin:0 0 14px;padding-left:20px}
 
 <footer>
   <h3>Sources and assumptions</h3>
-  <p>ITC Trade Map (2025, HS 950300), ITC Market Access Map, and India TradeStat EIDB. FX: ₹92.91/USD (RBI/FBIL), €1=$1.0957 (ECB, 27 Nov 2026).</p>
+  <p><b>Data.</b> ITC Trade Map, 2025, HS 950300: world exporters, importers, India's exports by importer, five rivals' exports by importer, Japan's imports by supplier (2016&ndash;2025), and all-products exports for RCA. ITC Market Access Map screenshots for Japan (<code>950300000</code>: 0% MFN, 15 NTMs) and Poland (<code>9503006110</code>: 0% MFN, 49 NTMs). India Dept. of Commerce TradeStat EIDB (FY 2023&ndash;24 &amp; 2024&ndash;25). All calculations run live in your browser.</p>
+  <p><b>Assumptions to replace with live quotes.</b></p>
+  <ul>
+    <li><b>Buyer funnel</b> (120 leads, 24 samples, 10 first orders &times; 1,100 + 6 reorders &times; 700 = 15,200 u): low confidence, unsourced conversion rates.</li>
+    <li><b>FOB price</b> ($10.50 per 0.5 kg unit = $21/kg): medium confidence, anchored to Japan's $19.89/kg import unit value.</li>
+    <li><b>Variable cost</b> ($5.27/unit, ₹490/u) &amp; <b>Fixed costs</b> ($32,000 = $8,000 one-off ST Mark + $24,000 recurring): low/medium confidence, requires cluster BOM and lab quotes.</li>
+    <li><b>Capacity</b> (12 artisans &times; 40 units/wk &times; 48 wks &times; 95% yield = 21,888 u): medium confidence.</li>
+    <li><b>Exchange rates</b> (₹92.91/USD, RBI/FBIL 27 Nov 2026; €1 = $1.0957, ECB 27 Nov 2026): high confidence, dated reference rates.</li>
+    <li><b>Japanese retail ladder</b> (Sea freight $1.50/u, importer 1.8&times;, retailer 2.0&times;, 10% consumption tax &rarr; ~$47.52 / &yen;7,128): low confidence, sense-check only.</li>
+  </ul>
+  <p class="small">Prototype for the Trade Analytics individual assignment (Jayant Bhansali &ndash; DM274034). Figures are a planning model, not a forecast.</p>
 </footer>
 
 <script>
